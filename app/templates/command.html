@@ -1,0 +1,976 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>OSV Cmd</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}:root{--bg:#0a0a0f;--s1:rgba(255,255,255,.05);--s2:rgba(255,255,255,.08);--s3:rgba(255,255,255,.12);--b:rgba(255,255,255,.12);--b2:rgba(255,255,255,.2);--t:#f0f0f5;--t2:#c8c8d0;--t3:#8e8e99;--t4:#5a5a66;--ac:#3b9eff;--ac2:#60b0ff;--gn:#34d058;--rd:#ff5c50;--am:#ffda44;--bl:#6ed8ff;--pr:#c77dff;--rad:14px}body{font-family:'DM Sans',-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;min-height:100dvh;display:flex;overflow:hidden;font-size:14px;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}button{cursor:pointer;font-family:inherit}a{color:var(--t2);text-decoration:none}::selection{background:var(--ac);color:#fff}.sb{width:240px;min-width:240px;background:rgba(28,28,30,.6);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-right:1px solid var(--b);display:flex;flex-direction:column;height:100vh;height:100dvh;transition:transform .3s}.sb-h{padding:20px;display:flex;align-items:center;gap:12px;cursor:pointer}.sb-h .lt{font-size:15px;font-weight:700;letter-spacing:.5px;color:var(--t)}.sb-n{flex:1;overflow-y:auto;padding:4px 12px;-webkit-overflow-scrolling:touch}.ns{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--t4);padding:20px 8px 6px}.ni{padding:10px 12px;border-radius:10px;color:var(--t3);font-size:13.5px;font-weight:500;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:10px;margin-bottom:1px;-webkit-tap-highlight-color:transparent}.ni:hover{background:rgba(255,255,255,.04);color:var(--t2)}.ni.on{color:var(--t);background:rgba(10,132,255,.1)}.ni .ic{width:18px;text-align:center;font-size:15px;opacity:.6}.ni.on .ic{opacity:1}.nb{background:var(--rd);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;margin-left:auto;min-width:18px;text-align:center}.sb-f{padding:16px;border-top:1px solid var(--b)}.sb-f .usr{display:flex;align-items:center;gap:10px;margin-bottom:10px}.sb-f .av{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--t3)}.sb-f .un{font-size:12px;font-weight:500;color:var(--t2)}.sb-f .ur{font-size:10px;color:var(--t4)}.sb-f a{color:var(--t4);font-size:11px;padding:4px 0;display:block;transition:.15s}.sb-f a:hover{color:var(--t2)}.ham{display:none;position:fixed;top:12px;left:12px;z-index:60;width:40px;height:40px;border-radius:10px;background:rgba(28,28,30,.8);backdrop-filter:blur(20px);border:1px solid var(--b);align-items:center;justify-content:center;font-size:18px;color:var(--t2)}.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:49}.mn{flex:1;height:100vh;height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}.tb{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.7);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-bottom:1px solid var(--b);padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between}.tb h2{font-size:15px;font-weight:600;letter-spacing:-.02em}.tb-r{display:flex;align-items:center;gap:12px}.tb .clk{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t4)}.ct{padding:20px 24px 80px}.cd{background:var(--s1);border:1px solid var(--b);border-radius:var(--rad);padding:20px;margin-bottom:14px;transition:border-color .2s}.cd:hover{border-color:var(--b2)}.cd-t{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--t4);margin-bottom:14px}.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin-bottom:18px}.kp{padding:18px;border-radius:var(--rad);background:var(--s1);border:1px solid var(--b);transition:all .25s}.kp:hover{border-color:var(--b2);transform:translateY(-1px)}.kp-l{font-size:11px;font-weight:500;color:var(--t3);margin-bottom:6px}.kp-v{font-size:26px;font-weight:700;letter-spacing:-1px;line-height:1}.kp-s{font-size:11px;color:var(--t4);margin-top:4px}table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;padding:10px 14px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--t4);border-bottom:1px solid var(--b);background:rgba(255,255,255,.01)}td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04)}tr{transition:background .15s}tr:hover td{background:rgba(255,255,255,.02)}.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--b)}.bg{display:inline-flex;padding:4px 10px;border-radius:8px;font-size:10px;font-weight:600;letter-spacing:.2px}.bg-gn{background:rgba(48,209,88,.1);color:var(--gn)}.bg-am{background:rgba(255,214,10,.08);color:var(--am)}.bg-rd{background:rgba(255,69,58,.1);color:var(--rd)}.bg-pr{background:rgba(191,90,242,.1);color:var(--pr)}.bg-bl{background:rgba(100,210,255,.1);color:var(--bl)}.bg-ac{background:rgba(10,132,255,.1);color:var(--ac)}.bg-mt{background:rgba(255,255,255,.04);color:var(--t3)}.bt{padding:10px 20px;border-radius:10px;font-size:12px;font-weight:600;border:none;letter-spacing:.2px;transition:all .2s}.bt:active{transform:scale(.97)}.bt-p{background:var(--ac);color:#fff}.bt-p:hover{background:var(--ac2)}.bt-s{background:var(--s2);color:var(--t2);border:1px solid var(--b)}.bt-s:hover{color:var(--t);border-color:var(--b2)}.bt-d{background:rgba(255,69,58,.08);color:var(--rd);border:1px solid rgba(255,69,58,.12)}.bt-x{background:none;border:1px solid var(--b);color:var(--t4);padding:6px 12px;border-radius:8px;font-size:11px;transition:all .15s}.bt-x:hover{color:var(--t2);border-color:var(--b2)}.fi{width:100%;padding:12px 16px;background:rgba(255,255,255,.05);border:1px solid var(--b);border-radius:12px;color:var(--t);outline:none;font-size:14px;font-family:inherit;transition:border-color .2s}.fi:focus{border-color:var(--ac);background:rgba(10,132,255,.03)}.fi::placeholder{color:var(--t4)}.fi{autocomplete:off}textarea.fi{min-height:80px;resize:vertical}select.fi{-webkit-appearance:none;appearance:none}.fl{display:block;font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:5px}.fg{margin-bottom:14px}.mo{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:0}@media(min-width:640px){.mo{align-items:center;padding:20px}}.mo-c{background:rgba(28,28,30,.95);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border:1px solid var(--b);border-radius:20px 20px 0 0;width:100%;max-height:90vh;max-height:90dvh;overflow-y:auto;padding:28px;-webkit-overflow-scrolling:touch;animation:slideUp .3s ease}@media(min-width:640px){.mo-c{border-radius:20px;width:540px;max-width:94vw}}@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}.mo-c h3{font-size:17px;font-weight:700;margin-bottom:20px;letter-spacing:-.02em}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:768px){.g3{grid-template-columns:5fr 3fr}}.fb{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.fc{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mono{font-family:'JetBrains Mono',monospace}.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.06)}.bar-f{height:100%;border-radius:4px;transition:width .4s ease}.al{padding:12px 16px;border-radius:10px;border-left:3px solid;font-size:12px;margin-bottom:6px;line-height:1.5}.al-w{background:rgba(255,214,10,.03);border-color:var(--am)}.al-c{background:rgba(255,69,58,.04);border-color:var(--rd)}.al-i{background:rgba(100,210,255,.03);border-color:var(--bl)}.al-o{background:rgba(48,209,88,.03);border-color:var(--gn)}.chat{display:flex;flex-direction:column;height:calc(100vh - 160px);height:calc(100dvh - 160px)}.msgs{flex:1;overflow-y:auto;padding:12px 0;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}.msg{max-width:80%;padding:14px 18px;border-radius:16px;font-size:13px;line-height:1.7}.msg-u{align-self:flex-end;background:var(--ac);color:#fff;border-bottom-right-radius:4px}.msg-b{align-self:flex-start;background:var(--s2);border:1px solid var(--b);border-bottom-left-radius:4px}.chat-in{display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--b)}.exec-t{padding:8px 14px;border-radius:10px;font-size:10px;font-weight:600;background:var(--s2);border:1px solid var(--b);color:var(--t4);cursor:pointer;letter-spacing:.8px;transition:all .2s}.exec-t:hover,.exec-t.on{color:var(--ac);border-color:rgba(10,132,255,.3);background:rgba(10,132,255,.06)}.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:600;background:var(--s2);color:var(--t3);border:1px solid var(--b)}.msg-list{display:flex;flex-direction:column;gap:2px}.msg-item{padding:14px 16px;border-radius:12px;cursor:pointer;transition:background .15s;display:flex;align-items:center;gap:12px}.msg-item:hover,.msg-item.on{background:rgba(255,255,255,.04)}.msg-av{width:36px;height:36px;border-radius:12px;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--t3);flex-shrink:0}.msg-body{flex:1;min-width:0}.msg-name{font-size:13px;font-weight:600}.msg-pre{font-size:11px;color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}.msg-time{font-size:10px;color:var(--t4);white-space:nowrap}.unread-dot{width:8px;height:8px;border-radius:50%;background:var(--ac);flex-shrink:0}.undo-bar{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(28,28,30,.9);backdrop-filter:blur(20px);border:1px solid var(--b);border-radius:14px;padding:12px 20px;display:flex;gap:14px;align-items:center;z-index:90;font-size:12px}.empty{text-align:center;padding:40px 20px;color:var(--t4);font-size:13px}@keyframes ld{0%,100%{opacity:1}50%{opacity:.3}}.ld{animation:ld 1.2s ease-in-out infinite}@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}.fade-in{animation:fadeIn .25s ease}::-webkit-scrollbar{width:0;background:transparent}.pres{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;flex-shrink:0}.pres-on{background:var(--gn)}.pres-busy{background:var(--am)}.pres-away{background:var(--am);opacity:.6}.pres-off{background:var(--t4);opacity:.4}.tl-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04)}.tl-dot{width:8px;height:8px;border-radius:50%;background:var(--ac);margin-top:6px;flex-shrink:0}@media(max-width:768px){.sb{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);width:280px}.sb.open{transform:translateX(0)}.ham{display:flex}.overlay.show{display:block;z-index:49}.tb{padding-left:56px}.ct{padding:16px 16px 100px}.kg{grid-template-columns:repeat(2,1fr);gap:8px}.g2{grid-template-columns:1fr}.kp-v{font-size:22px}.mo-c{padding:24px 20px;max-height:92vh}table{font-size:12px}th,td{padding:8px 10px}}
+
+/* ═══ Profile Cards ═══ */
+.pcard{background:var(--s1);border:1px solid var(--b);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;transition:all .2s}.pcard:hover{border-color:var(--b2);transform:translateY(-2px)}.pcard-h{display:flex;align-items:center;gap:14px}.pcard .av-lg{width:52px;height:52px;border-radius:14px;background:rgba(10,132,255,.12);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--ac);flex-shrink:0}.pcard-info{flex:1;min-width:0}.pcard-name{font-size:15px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pcard-sub{font-size:11px;color:var(--t3);margin-top:2px}.pcard-row{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--t3)}.pcard-row span{display:flex;align-items:center;gap:4px}.pcard-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pcard-stat{text-align:center;padding:8px 4px;background:rgba(255,255,255,.02);border-radius:8px}.pcard-stat-v{font-size:16px;font-weight:600;color:var(--t)}.pcard-stat-l{font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:1px;margin-top:2px}.pcard-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.view-toggle{display:flex;gap:2px;background:var(--s1);border-radius:8px;padding:2px;border:1px solid var(--b)}.view-toggle button{padding:6px 12px;border-radius:6px;font-size:11px;font-weight:500;border:none;background:none;color:var(--t3);cursor:pointer;transition:all .15s}.view-toggle button.on{background:var(--ac);color:#fff}
+/* ═══ Discord-style Community ═══ */
+.ch-list{display:flex;flex-direction:column;gap:2px;padding:4px 0}.ch-item{padding:8px 12px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--t3);display:flex;align-items:center;gap:8px;transition:all .15s}.ch-item:hover{background:rgba(255,255,255,.04)}.ch-item.on{background:rgba(10,132,255,.1);color:var(--ac)}.ch-item .hash{font-size:16px;opacity:.5;font-weight:300}.ch-count{font-size:10px;margin-left:auto;background:var(--s2);padding:2px 6px;border-radius:6px}
+.post-card{background:var(--s1);border:1px solid var(--b);border-radius:14px;padding:16px;margin-bottom:8px}.post-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.post-av{width:32px;height:32px;border-radius:10px;background:rgba(10,132,255,.1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--ac)}.post-meta{flex:1}.post-author{font-size:13px;font-weight:600}.post-time{font-size:10px;color:var(--t4)}.post-body{font-size:13px;line-height:1.6;color:var(--t2);white-space:pre-wrap}.post-acts{display:flex;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.04)}.post-reply{margin-left:42px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.03)}.post-reply:last-child{border:none}
+/* ═══ Message improvements ═══ */
+.msg-actions{display:none;gap:4px;position:absolute;top:-8px;right:8px}.msg:hover .msg-actions{display:flex}.msg-act{width:24px;height:24px;border-radius:6px;background:rgba(0,0,0,.6);color:var(--t3);border:none;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center}.msg-act:hover{color:var(--t);background:var(--ac)}.msg{position:relative}.msg-pinned{border-left:2px solid var(--am);background:rgba(255,214,10,.03)!important}
+/* ═══ Group chat member picker ═══ */
+.member-pick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.member-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px 4px 6px;border-radius:20px;font-size:11px;background:rgba(10,132,255,.08);color:var(--ac);border:1px solid rgba(10,132,255,.15);cursor:pointer;transition:all .15s}.member-chip:hover{background:rgba(10,132,255,.15)}.member-chip.sel{background:var(--ac);color:#fff}
+/* ═══ Conversion buttons ═══ */
+.convert-btn{font-size:10px;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.1);background:rgba(199,125,255,.06);color:var(--pr);cursor:pointer;transition:all .15s}.convert-btn:hover{background:rgba(199,125,255,.12);border-color:var(--pr)}
+/* ═══ Extra mobile fixes ═══ */
+@media(max-width:768px){.pcard-stats{grid-template-columns:repeat(2,1fr)}.pcard-h{flex-wrap:nowrap}.post-card{padding:14px}.g3{grid-template-columns:1fr!important}.chat{height:calc(100vh - 180px)!important;height:calc(100dvh - 180px)!important}.msgs{padding:8px 0}.msg{max-width:88%}.fc{flex-wrap:wrap}.fb{flex-direction:column;align-items:stretch;gap:6px}.tbl-wrap{font-size:12px}.kp{padding:12px}.view-toggle{align-self:flex-start}}
+
+</style></head>
+<body x-data="app()" x-init="init()">
+<button class="ham" @click="sbOpen=!sbOpen" x-text="sbOpen?'✕':'☰'"></button>
+<div class="overlay" :class="{'show':sbOpen}" @click="sbOpen=false"></div>
+<aside class="sb" :class="{'open':sbOpen}">
+  <div class="sb-h" @click="go('dashboard');sbOpen=false"><div class="lt" style="display:flex;flex-direction:column;gap:2px"><span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;font-size:20px;font-weight:600;letter-spacing:-1px;color:#f5f5f7">OSV CMD</span><span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;font-size:8px;font-weight:400;letter-spacing:4px;color:#86868b;text-transform:uppercase">Command Center</span></div></div>
+  <nav class="sb-n">
+    <div class="ns">Operations</div>
+    <div class="ni" :class="{'on':pg==='dashboard'}" @click="go('dashboard')">Dashboard</div>
+    <div class="ni" :class="{'on':pg==='clients'}" @click="go('clients')">Clients</div>
+    <div class="ni" :class="{'on':pg==='talent'}" @click="go('talent')">Talent</div>
+    <div class="ni" :class="{'on':pg==='tasks'}" @click="go('tasks')">Tasks</div>
+    <div class="ni" :class="{'on':pg==='tickets'}" @click="go('tickets')">Tickets<span class="nb" x-show="D.kpis?.open_tickets" x-text="D.kpis?.open_tickets"></span></div>
+    <div class="ni" :class="{'on':pg==='sops'}" @click="go('sops')">SOPs</div>
+    <div class="ni" :class="{'on':pg==='leads'}" @click="go('leads')">Leads</div>
+    <div class="ns">Organisation</div>
+    <div class="ni" :class="{'on':pg==='staff'}" @click="go('staff')">Staff</div>
+    <div class="ni" :class="{'on':pg==='teams'}" @click="go('teams')">Teams</div>
+    <div class="ni" :class="{'on':pg==='leaderboard'}" @click="go('leaderboard')">Performance</div>
+    <div class="ni" :class="{'on':pg==='finance'}" @click="go('finance')">Finance</div>
+    <div class="ns">Communication</div>
+    <div class="ni" :class="{'on':pg==='inbox'}" @click="go('inbox')">Messages<span class="nb" x-show="unreadCount" x-text="unreadCount"></span></div>
+    <div class="ni" :class="{'on':pg==='community'}" @click="go('community')">Community</div>
+    <div class="ni" :class="{'on':pg==='updates'}" @click="go('updates')">Updates</div>
+    <div class="ns">Intelligence</div>
+    <div class="ni" :class="{'on':pg==='ai'}" @click="go('ai')">AI C-Suite</div>
+    <div class="ni" :class="{'on':pg==='simulator'}" @click="go('simulator')">Simulator</div>
+    <div class="ni" :class="{'on':pg==='generator'}" @click="go('generator')">Docs</div>
+    <div class="ns">System</div>
+    <div class="ni" :class="{'on':pg==='files'}" @click="go('files')">Files</div>
+    <div class="ni" :class="{'on':pg==='activity'}" @click="go('activity')">Activity</div>
+    <div class="ni" :class="{'on':pg==='ai-actions'}" @click="go('ai-actions')">AI Actions</div>
+    <div class="ni" :class="{'on':pg==='settings'}" @click="go('settings')">Settings</div>
+  </nav>
+  <div class="sb-f"><div class="usr"><div class="av" x-text="(usr?.full_name||'?')[0]"></div><div><div class="un" x-text="usr?.full_name||''"></div><div class="ur" x-text="usr?.login_id||''"></div></div></div><a href="#" @click.prevent="logout()">Sign out</a></div>
+</aside>
+<div class="mn">
+<div class="tb"><h2 x-text="titles[pg]||''"></h2><div class="tb-r" style="display:flex;align-items:center;gap:14px"><button @click="showNotifs=!showNotifs;if(showNotifs)loadNotifs()" style="background:var(--s1);border:1px solid var(--b);color:var(--t2);font-size:11px;font-weight:600;cursor:pointer;padding:6px 12px;border-radius:8px;position:relative;letter-spacing:.3px">Notifications<span x-show="notifUnread>0" style="position:absolute;top:-4px;right:-4px;background:var(--rd);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;min-width:14px;line-height:1.4" x-text="notifUnread"></span></button>
+<span class="clk" x-text="clock"></span></div></div>
+<!-- Notification panel (fixed overlay, not inside topbar flow) -->
+<template x-if="showNotifs"><div style="position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.4)" @click="showNotifs=false"></div></template>
+<div x-show="showNotifs" x-transition style="position:fixed;top:70px;right:20px;width:400px;max-width:calc(100vw - 40px);max-height:calc(100vh - 100px);background:#0f0f12;border:1px solid var(--b);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.7);z-index:1000;display:flex;flex-direction:column" @click.stop x-cloak>
+<div style="padding:14px 16px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;flex-shrink:0"><strong style="font-size:13px">Notifications</strong><div class="fc" style="gap:6px"><button class="bt-x" style="font-size:10px;color:var(--rd)" @click="clearAllNotifs()">Clear all</button><button class="bt-x" style="font-size:14px;color:var(--t3)" @click="showNotifs=false">×</button></div></div>
+<div style="overflow-y:auto;flex:1;min-height:0">
+<template x-for="n in notifList" :key="n.id"><div :style="'padding:12px 16px;border-bottom:1px solid var(--b);cursor:pointer;border-left:3px solid '+(n.severity==='critical'?'var(--rd)':n.severity==='warning'?'var(--am)':'var(--ac)')+';opacity:'+(n.read?'.55':'1')" @click="markRead(n.id)">
+<div class="fb" style="margin-bottom:4px;gap:8px"><strong style="font-size:12px;flex:1" x-text="n.title"></strong><button @click.stop="dismissNotif(n.id)" style="background:none;border:none;color:var(--t4);cursor:pointer;font-size:14px;padding:0;flex-shrink:0">×</button></div>
+<div style="font-size:11px;color:var(--t2);margin-bottom:4px;line-height:1.4;word-wrap:break-word" x-text="n.message"></div>
+<div class="fb"><span style="font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:.5px" x-text="n.category||''"></span><span style="font-size:10px;color:var(--t4)" x-text="n.created_at?new Date(n.created_at).toLocaleString('en-GB'):''"></span></div>
+</div></template>
+<div x-show="!notifList.length" class="empty" style="padding:30px">No notifications</div>
+</div>
+</div>
+<div class="ct">
+
+<!-- ═══════════ DASHBOARD ═══════════ -->
+<div x-show="pg==='dashboard'" class="fade-in">
+<div class="kg"><div class="kp"><div class="kp-l">MRR</div><div class="kp-v" style="color:var(--gn)" x-text="'£'+fm(D.kpis?.mrr)"></div></div><div class="kp"><div class="kp-l">Active Clients</div><div class="kp-v" x-text="D.kpis?.active_clients||0"></div></div><div class="kp"><div class="kp-l">Active Talent</div><div class="kp-v" x-text="D.kpis?.active_talent||0"></div></div><div class="kp"><div class="kp-l">Active Staff</div><div class="kp-v" x-text="D.kpis?.active_staff||0"></div></div><div class="kp"><div class="kp-l">Margin</div><div class="kp-v" x-text="(D.kpis?.gross_margin||0).toFixed(0)+'%'"></div></div><div class="kp"><div class="kp-l">Open Tickets</div><div class="kp-v" x-text="D.kpis?.open_tickets||0"></div></div><div class="kp"><div class="kp-l">Pipeline</div><div class="kp-v" x-text="'£'+fm(D.kpis?.pipeline_value)"></div></div></div>
+<template x-for="a in D.alerts||[]"><div class="al" :class="a.sev==='critical'?'al-c':a.sev==='warning'?'al-w':'al-i'"><strong x-text="a.title"></strong> — <span x-text="a.detail"></span></div></template>
+
+<!-- AI C-Suite Widget -->
+<div class="cd" style="border-left:3px solid var(--pr)">
+<div class="fb" style="margin-bottom:14px"><span class="cd-t" style="margin:0">🤖 AI C-Suite Activity</span><div class="fc" style="gap:6px"><button class="bt bt-s" style="font-size:10px" @click="runCeoScan()" :disabled="aiRunning" x-text="aiRunning?'Scanning…':'Run Scan Now'"></button><button class="bt bt-s" style="font-size:10px" @click="go('ai-actions')">View All</button></div></div>
+<div x-show="aiSummary.latest_brief" style="padding:12px;background:rgba(199,125,255,.08);border:1px solid rgba(199,125,255,.2);border-radius:8px;margin-bottom:12px">
+<div style="font-size:10px;color:var(--pr);font-weight:600;letter-spacing:.5px;margin-bottom:4px">LATEST AI CEO SCAN · <span x-text="aiSummary.latest_brief?.proposed_at?new Date(aiSummary.latest_brief.proposed_at).toLocaleString('en-GB'):''"></span></div>
+<div style="font-size:12px;color:var(--t2);line-height:1.5;white-space:pre-wrap" x-text="aiSummary.latest_brief?.reason"></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px">
+<template x-for="p in [{k:'coo',l:'COO'},{k:'chro',l:'CHRO'},{k:'cro',l:'CRO'},{k:'cto',l:'CTO'}]" :key="p.k"><div style="text-align:center;padding:10px;background:var(--s2);border-radius:8px;border:1px solid var(--b)"><div style="font-size:20px;font-weight:700;color:var(--ac)" x-text="aiSummary.counts?.[p.k]||0"></div><div style="font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:.5px" x-text="p.l"></div></div></template>
+</div>
+<div x-show="(aiSummary.top_proposals||[]).length">
+<div style="font-size:11px;font-weight:600;color:var(--t3);margin-bottom:6px">RECENT PROPOSALS</div>
+<template x-for="p in aiSummary.top_proposals||[]" :key="p.id"><div style="padding:10px;background:var(--s1);border:1px solid var(--b);border-radius:8px;margin-bottom:6px"><div class="fb" style="margin-bottom:4px"><div><span class="bg bg-pr" style="font-size:9px;margin-right:6px" x-text="p.persona?.toUpperCase()"></span><strong style="font-size:11px" x-text="p.action_type"></strong></div><div class="fc" style="gap:4px"><button class="bt-x" style="color:var(--gn);font-size:10px" @click="approveAction(p.id)">✓ Approve</button><button class="bt-x" style="color:var(--rd);font-size:10px" @click="rejectAction(p.id)">✗ Reject</button></div></div><div style="font-size:11px;color:var(--t2);line-height:1.4" x-text="p.reason"></div></div></template>
+</div>
+<div x-show="!aiSummary.latest_brief&&!(aiSummary.top_proposals||[]).length" style="padding:20px;background:var(--s1);border-radius:10px;border:1px dashed var(--b);text-align:center">
+<div style="font-size:32px;margin-bottom:8px">🤖</div>
+<div style="font-size:14px;font-weight:600;margin-bottom:6px">AI C-Suite is ready</div>
+<div style="font-size:11px;color:var(--t3);line-height:1.6;margin-bottom:12px">The AI runs automatic scans 4× daily (06:00, 10:00, 14:00, 18:00 UK).<br>Click below to trigger a scan right now and see it work.</div>
+<button class="bt bt-p" style="padding:10px 24px;font-size:12px" @click="runCeoScan()" :disabled="aiRunning" x-text="aiRunning?'🧠 Scanning… (10-20s)':'▶ Run CEO Scan Now'"></button>
+<div style="font-size:10px;color:var(--t4);margin-top:10px">Status: <span x-text="aiStatus.deepseek_configured?'DeepSeek connected ✓':'DeepSeek offline — will use rule-based fallback'"></span></div>
+</div>
+</div>
+
+<div class="cd"><div class="fb" style="margin-bottom:14px"><span class="cd-t" style="margin:0">Real-Time Intelligence</span><button class="bt bt-s" @click="loadHelper()" :disabled="helperLoading" style="font-size:10px;padding:6px 12px" x-text="helperLoading?'Loading…':'Refresh'"></button></div><template x-for="item in helperItems" :key="item.title"><div class="intel-card" :class="'cat-'+(item.category||'market')"><div class="intel-title" x-text="item.title"></div><div class="intel-body" x-text="item.body"></div><div class="intel-meta"><span x-text="(item.category||'').toUpperCase()"></span><span x-text="item.impact?'Impact: '+item.impact.toUpperCase():''"></span></div><div x-show="item.action" style="font-size:11px;color:var(--ac);margin-top:6px;padding-top:6px;border-top:1px solid var(--b)"><strong>Action:</strong> <span x-text="item.action"></span></div></div></template><div x-show="!helperItems.length&&!helperLoading" class="empty">Loading global intelligence feed...</div><div x-show="helperLoading" class="empty">Analyzing global markets and economic indicators...</div></div>
+<div class="cd"><span class="cd-t">Recent Task Notes</span><template x-for="n in recentNotes.slice(0,10)" :key="n.id"><div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px"><div class="fb"><strong style="color:var(--ac)" x-text="n.author_name"></strong><span style="font-size:10px;color:var(--t4)" x-text="n.created_at?new Date(n.created_at).toLocaleString('en-GB'):''"></span></div><div style="color:var(--t3);font-size:11px;margin:2px 0">on <span x-text="n.task_title"></span></div><div style="color:var(--t2)" x-text="n.content"></div></div></template><div x-show="!recentNotes.length" class="empty">No task comments yet</div></div>
+</div>
+
+<!-- ═══════════ CLIENTS ═══════════ -->
+<div x-show="pg==='clients'" class="fade-in">
+<div class="fb" style="margin-bottom:14px"><button class="bt bt-p" @click="modal='client';form={status:'active',mrr:0}">+ Add Client</button></div>
+<div class="tbl-wrap"><table><thead><tr><th>Client</th><th>Industry</th><th>MRR</th><th>Region</th><th>Country</th><th>Status</th><th></th></tr></thead>
+<tbody><template x-for="c in clients" :key="c.id"><tr style="cursor:pointer" @click="editItem('client',c)">
+<td style="font-weight:500" x-text="c.name"></td><td x-text="c.industry||'—'"></td><td style="color:var(--gn)" x-text="'£'+fm(c.mrr)"></td><td x-text="c.location_region||'—'"></td><td x-text="c.location_country||'—'"></td>
+<td><span class="bg" :class="c.status==='active'?'bg-gn':'bg-mt'" x-text="c.status"></span></td>
+<td class="fc" style="gap:4px" @click.stop><button class="bt-x" @click="editItem('client',c)">Edit</button><button class="bt-x" @click="viewContacts(c)">Contacts</button><button class="bt-x" @click="del('clients',c.id)" style="color:var(--rd)">×</button></td>
+</tr></template></tbody></table></div>
+<template x-if="modal==='client'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>Add Client</h3>
+<div class="g2"><div class="fg"><label class="fl">Company Name</label><input class="fi" x-model="form.name"></div><div class="fg"><label class="fl">Industry</label><input class="fi" x-model="form.industry"></div></div>
+<div class="g2"><div class="fg"><label class="fl">Website</label><input class="fi" x-model="form.website"></div><div class="fg"><label class="fl">MRR (£)</label><input class="fi" type="number" x-model="form.mrr"></div></div>
+<div class="g2"><div class="fg"><label class="fl">Region</label><input class="fi" x-model="form.location_region" placeholder="e.g. Europe, Asia Pacific"></div><div class="fg"><label class="fl">Country</label><input class="fi" x-model="form.location_country"></div></div>
+<div class="g2"><div class="fg"><label class="fl">City</label><input class="fi" x-model="form.location_city"></div><div class="fg"><label class="fl">Status</label><select class="fi" x-model="form.status"><option>active</option><option>paused</option><option>churned</option></select></div></div>
+<div class="g2"><div class="fg"><label class="fl">Contact Name</label><input class="fi" x-model="form.primary_contact_name"></div><div class="fg"><label class="fl">Contact Email</label><input class="fi" x-model="form.primary_contact_email"></div></div>
+<div class="g2"><div class="fg"><label class="fl">Login ID</label><input class="fi" x-model="form.login_id" placeholder="Optional"></div><div class="fg"><label class="fl">Portal Password</label><input class="fi" x-model="form.portal_password" placeholder="Client2026!"></div></div>
+<div class="fg"><label class="fl">Notes</label><textarea class="fi" x-model="form.notes" rows="2"></textarea></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button class="bt bt-p" @click="sub('clients')" style="flex:1">Create</button><button class="bt bt-s" @click="modal=null">Cancel</button></div>
+</div></div></template>
+<template x-if="modal==='contacts'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3 x-text="'Contacts — '+(clientDetail?.name||'')"></h3>
+<template x-for="co in clientContacts"><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--b)"><div><div style="font-weight:500" x-text="co.name"></div><div style="font-size:11px;color:var(--t3)" x-text="(co.role||'')+' · '+(co.email||'')"></div></div><button class="bt-x" @click="delContact(co.id)" style="color:var(--rd)">×</button></div></template>
+<div style="margin-top:12px"><div class="g2"><div class="fg"><label class="fl">Name</label><input class="fi" x-model="coForm.name"></div><div class="fg"><label class="fl">Email</label><input class="fi" x-model="coForm.email"></div></div><div class="g2"><div class="fg"><label class="fl">Role</label><input class="fi" x-model="coForm.role"></div><div class="fg"><label class="fl">Phone</label><input class="fi" x-model="coForm.phone"></div></div><button class="bt bt-p" @click="coForm.client_id=clientDetail.id;addContact()" style="margin-top:8px">Add Contact</button></div>
+<button class="bt bt-s" @click="modal=null" style="margin-top:12px;width:100%">Close</button></div></div></template>
+</div>
+
+<!-- ═══════════ TALENT ═══════════ -->
+<div x-show="pg==='talent'" class="fade-in">
+<div class="fb" style="margin-bottom:14px"><button class="bt bt-p" @click="modal='talent';form={status:'active',currency:'USD',skills:[],languages:[]}">+ Add Talent</button></div>
+<div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Role</th><th>Region</th><th>Country</th><th>Score</th><th>Rate</th><th>Status</th><th></th></tr></thead>
+<tbody><template x-for="t in talent" :key="t.id"><tr style="cursor:pointer" @click="editItem('talent',t)">
+<td><div style="display:flex;align-items:center;gap:6px"><span class="pres" :class="{'pres-on':t.presence==='online','pres-off':!t.presence||t.presence==='offline'}"></span><span style="font-weight:500" x-text="t.full_name"></span></div></td>
+<td x-text="t.role||'—'"></td><td x-text="t.location_region||'—'"></td><td x-text="t.location_country||'—'"></td>
+<td><span class="bg" :class="(t.overall_score||70)>=80?'bg-gn':(t.overall_score||70)>=60?'bg-am':'bg-rd'" x-text="(t.overall_score||70)+'/100'"></span></td>
+<td x-text="'$'+(t.hourly_rate||0)+'/hr'"></td>
+<td><span class="bg" :class="t.status==='active'?'bg-gn':'bg-mt'" x-text="t.status"></span></td>
+<td class="fc" style="gap:4px" @click.stop><button class="bt-x" @click="editItem('talent',t)">Edit</button><button class="bt-x" @click="del('talent',t.id)" style="color:var(--rd)">×</button><button class="bt-x" style="color:var(--pr)" @click="promoteTalent(t.id)">→Staff</button></td>
+</tr></template></tbody></table></div>
+<template x-if="modal==='talent'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>Add Talent</h3>
+<div class="g2"><div class="fg"><label class="fl">Full Name</label><input class="fi" x-model="form.full_name"></div><div class="fg"><label class="fl">Email</label><input class="fi" x-model="form.email"></div></div>
+<div class="g2"><div class="fg"><label class="fl">Role</label><input class="fi" x-model="form.role" placeholder="e.g. Virtual Assistant"></div><div class="fg"><label class="fl">Department</label><input class="fi" x-model="form.department"></div></div>
+<div class="g2"><div class="fg"><label class="fl">Region</label><input class="fi" x-model="form.location_region" placeholder="e.g. Europe, Asia Pacific"></div><div class="fg"><label class="fl">Country</label><input class="fi" x-model="form.location_country"></div></div>
+<div class="g2"><div class="fg"><label class="fl">City</label><input class="fi" x-model="form.location_city"></div><div class="fg"><label class="fl">Timezone</label><input class="fi" x-model="form.timezone" placeholder="e.g. Asia/Manila"></div></div>
+<div class="g2"><div class="fg"><label class="fl">Hourly Rate ($)</label><input class="fi" type="number" x-model="form.hourly_rate"></div><div class="fg"><label class="fl">Capacity (hrs/wk)</label><input class="fi" type="number" x-model="form.weekly_capacity_hours" placeholder="40"></div></div>
+<div class="fg"><label class="fl">Skills (comma separated)</label><input class="fi" x-model="form._skills" @change="form.skills=form._skills?form._skills.split(',').map(s=>s.trim()):[]"></div>
+<div class="g2"><div class="fg"><label class="fl">Phone</label><input class="fi" x-model="form.phone"></div><div class="fg"><label class="fl">Internet (Mbps)</label><input class="fi" type="number" x-model="form.internet_mbps"></div></div>
+<div class="fg"><label class="fl">Bio</label><textarea class="fi" x-model="form.bio" rows="2"></textarea></div>
+<div class="g2"><div class="fg"><label class="fl">Login ID</label><input class="fi" x-model="form.login_id" placeholder="auto-generated"></div><div class="fg"><label class="fl">Portal Password</label><input class="fi" x-model="form.portal_password" placeholder="Talent2026!"></div></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button class="bt bt-p" @click="sub('talent')" style="flex:1">Create</button><button class="bt bt-s" @click="modal=null">Cancel</button></div>
+</div></div></template>
+</div>
+
+<!-- ═══════════ TASKS ═══════════ -->
+<div x-show="pg==='tasks'" class="fade-in">
+<div class="fb" style="margin-bottom:14px"><button class="bt bt-p" @click="modal='task';form={priority:'medium',status:'pending'}">+ Add Task</button><div class="fc" style="gap:4px"><template x-for="f in ['all','pending','in_progress','completed']"><button class="bt-x" :class="taskF===f?'bt-p':''" @click="taskF=f" x-text="f==='all'?'All':f.replace('_',' ')" style="text-transform:capitalize"></button></template></div></div>
+<div class="tbl-wrap"><table><thead><tr><th>Task</th><th>Client</th><th>Assigned</th><th>Priority</th><th>Status</th><th>Created By</th><th>SOP</th><th>Files</th><th></th></tr></thead>
+<tbody><template x-for="t in filteredTasks" :key="t.id"><tr style="cursor:pointer" @click="editItem('task',t)">
+<td style="font-weight:500" x-text="t.title"></td><td x-text="cName(t.client_id)"></td><td x-text="tName(t.talent_id)"></td>
+<td><span class="bg" :class="t.priority==='critical'?'bg-rd':t.priority==='high'?'bg-am':t.priority==='low'?'bg-mt':'bg-bl'" x-text="t.priority"></span></td>
+<td><span class="bg" :class="t.status==='completed'?'bg-gn':t.status==='in_progress'?'bg-ac':'bg-mt'" x-text="t.status?.replace('_',' ')"></span></td>
+<td style="font-size:11px;color:var(--t3)" x-text="t.created_by_name||'—'"></td>
+<td><span x-show="t.task_sop" class="bg bg-pr" style="font-size:9px">SOP</span><button x-show="!t.task_sop&&sops.length" class="bt-x" style="font-size:10px" @click.stop="modal='assignSop';form={task_id:t.id}">Attach</button></td>
+<td><span x-show="(t.attached_file_ids||[]).length" class="bg bg-bl" style="font-size:9px" x-text="(t.attached_file_ids||[]).length+' file(s)'"></span><button class="bt-x" style="font-size:10px" @click.stop="modal='attachTaskFile';form={task_id:t.id,file_id:null}">+</button></td>
+<td class="fc" style="gap:4px" @click.stop><button class="bt-x" @click="editItem('task',t)">Edit</button><button class="bt-x" @click="del('tasks',t.id)" style="color:var(--rd)">×</button></td>
+</tr></template></tbody></table></div>
+<template x-if="modal==='task'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>Add Task</h3>
+<div class="fg"><label class="fl">Title</label><input class="fi" x-model="form.title"></div>
+<div class="fg"><label class="fl">Description</label><textarea class="fi" x-model="form.description" rows="2"></textarea></div>
+<div class="g2"><div class="fg"><label class="fl">Client</label><select class="fi" x-model.number="form.client_id"><option value="">None</option><template x-for="c in clients"><option :value="c.id" x-text="c.name"></option></template></select></div><div class="fg"><label class="fl">Assign To</label><select class="fi" x-model.number="form.talent_id"><option value="">Unassigned</option><template x-for="t in talent"><option :value="t.id" x-text="t.full_name"></option></template></select></div></div>
+<div class="g2"><div class="fg"><label class="fl">Priority</label><select class="fi" x-model="form.priority"><option>low</option><option>medium</option><option>high</option><option>critical</option></select></div><div class="fg"><label class="fl">Due Date</label><input class="fi" type="date" x-model="form.due_date"></div></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button class="bt bt-p" @click="sub('tasks')" style="flex:1">Create</button><button class="bt bt-s" @click="modal=null">Cancel</button></div>
+</div></div></template>
+<template x-if="modal==='assignSop'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>Attach SOP to Task</h3>
+<div class="fg"><label class="fl">Select SOP</label><select class="fi" x-model="form.sop_id"><option value="">Choose...</option><template x-for="s in sops"><option :value="s.id" x-text="s.title"></option></template></select></div>
+<button class="bt bt-p" @click="assignSop(form.sop_id,form.task_id)" style="width:100%">Attach SOP</button>
+</div></div></template>
+<template x-if="modal==='attachTaskFile'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>Attach File to Task</h3>
+<div class="fg"><label class="fl">Select File from Library</label><select class="fi" x-model.number="form.file_id"><option value="">Choose...</option><template x-for="f in filesList"><option :value="f.id" x-text="f.filename"></option></template></select></div>
+<button class="bt bt-p" @click="attachFileToTask(form.file_id,form.task_id)" style="width:100%">Attach File</button>
+</div></div></template>
+</div>
+
+<!-- ═══════════ TICKETS ═══════════ -->
+<div x-show="pg==='tickets'" class="fade-in">
+<div class="fb" style="margin-bottom:14px"><button class="bt bt-p" @click="modal='ticket';form={priority:'medium',ticket_type:'external'}">+ New Ticket</button></div>
+<div class="tbl-wrap"><table><thead><tr><th>Ref</th><th>Title</th><th>Client</th><th>Priority</th><th>Status</th><th>Created By</th><th>SOP</th><th>Files</th><th></th></tr></thead>
+<tbody><template x-for="t in tickets" :key="t.id"><tr style="cursor:pointer" @click="editItem('ticket',t)">
+<td class="mono" style="font-size:11px" x-text="t.ref_code"></td><td style="font-weight:500" x-text="t.title"></td><td x-text="cName(t.client_id)"></td>
+<td><span class="bg" :class="t.priority==='critical'?'bg-rd':t.priority==='high'?'bg-am':'bg-bl'" x-text="t.priority"></span></td>
+<td><span class="bg" :class="t.status==='resolved'?'bg-gn':t.status==='new'?'bg-am':'bg-ac'" x-text="t.status"></span></td>
+<td style="font-size:11px;color:var(--t3)" x-text="t.created_by_name||'—'"></td>
+<td><span x-show="t.ticket_sop" class="bg bg-pr" style="font-size:9px">SOP</span><button x-show="!t.ticket_sop&&sops.length" class="bt-x" style="font-size:10px" @click.stop="modal='assignSopTicket';form={ticket_id:t.id}">Attach</button></td>
+<td><span x-show="(t.attached_file_ids||[]).length" class="bg bg-bl" style="font-size:9px" x-text="(t.attached_file_ids||[]).length+' file(s)'"></span><button class="bt-x" style="font-size:10px" @click.stop="modal='attachTicketFile';form={ticket_id:t.id,file_id:null}">+</button></td>
+<td class="fc" style="gap:4px" @click.stop><button class="bt-x" @click="editItem('ticket',t)">Edit</button><button class="bt-x" @click="del('tickets',t.id)" style="color:var(--rd)">×</button></td>
+</tr></template></tbody></table></div>
+<template x-if="modal==='ticket'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>New Ticket</h3>
+<div class="fg"><label class="fl">Title</label><input class="fi" x-model="form.title"></div>
+<div class="fg"><label class="fl">Description</label><textarea class="fi" x-model="form.description" rows="2"></textarea></div>
+<div class="g2"><div class="fg"><label class="fl">Client</label><select class="fi" x-model.number="form.client_id"><option value="">None</option><template x-for="c in clients"><option :value="c.id" x-text="c.name"></option></template></select></div><div class="fg"><label class="fl">Assign To</label><select class="fi" x-model.number="form.talent_id"><option value="">Unassigned</option><template x-for="t in talent"><option :value="t.id" x-text="t.full_name"></option></template></select></div></div>
+<div class="g2"><div class="fg"><label class="fl">Priority</label><select class="fi" x-model="form.priority"><option>low</option><option>medium</option><option>high</option><option>critical</option></select></div><div class="fg"><label class="fl">Type</label><select class="fi" x-model="form.ticket_type"><option>external</option><option>internal</option><option>escalation</option></select></div></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button class="bt bt-p" @click="sub('tickets')" style="flex:1">Create</button><button class="bt bt-s" @click="modal=null">Cancel</button></div>
+</div></div></template>
+<template x-if="modal==='assignSopTicket'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>Attach SOP to Ticket</h3>
+<div class="fg"><label class="fl">Select SOP</label><select class="fi" x-model="form.sop_id"><option value="">Choose...</option><template x-for="s in sops"><option :value="s.id" x-text="s.title"></option></template></select></div>
+<button class="bt bt-p" @click="assignSopTicket(form.sop_id,form.ticket_id)" style="width:100%">Attach SOP</button>
+</div></div></template>
+<template x-if="modal==='attachTicketFile'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>Attach File to Ticket</h3>
+<div class="fg"><label class="fl">Select File from Library</label><select class="fi" x-model.number="form.file_id"><option value="">Choose...</option><template x-for="f in filesList"><option :value="f.id" x-text="f.filename"></option></template></select></div>
+<button class="bt bt-p" @click="attachFileToTicket(form.file_id,form.ticket_id)" style="width:100%">Attach File</button>
+</div></div></template>
+</div>
+
+<!-- ═══════════ SOPS ═══════════ -->
+<div x-show="pg==='sops'" class="fade-in">
+<div class="fb" style="margin-bottom:14px"><button class="bt bt-p" @click="modal='sop';form={}">+ Add SOP</button><button class="bt bt-s" @click="sopMode='generate'">AI Generate</button></div>
+<div x-show="sopMode==='generate'" class="cd" style="margin-bottom:14px"><span class="cd-t">AI SOP Generator</span><div class="g2"><div class="fg"><label class="fl">Title</label><input class="fi" x-model="sopGT"></div><div class="fg"><label class="fl">Description</label><input class="fi" x-model="sopGD"></div></div><button class="bt bt-p" @click="genSOP()" :disabled="sopGL" x-text="sopGL?'Generating…':'Generate'" style="margin-bottom:8px"></button><div x-show="sopGR" style="white-space:pre-wrap;font-size:12px;color:var(--t2);max-height:300px;overflow-y:auto;background:var(--s1);padding:12px;border-radius:8px;margin-bottom:8px" x-html="md(sopGR)"></div><button x-show="sopGR" class="bt bt-p" @click="saveSopFromGen()">Save as SOP</button></div>
+<div class="tbl-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Version</th><th>Used</th><th></th></tr></thead>
+<tbody><template x-for="s in sops" :key="s.id"><tr style="cursor:pointer" @click="editItem('sop',s)">
+<td style="font-weight:500" x-text="s.title"></td><td x-text="s.category||'—'"></td><td x-text="'v'+s.version"></td><td x-text="s.usage_count||0"></td>
+<td class="fc" style="gap:4px" @click.stop><button class="bt-x" @click="editItem('sop',s)">Edit</button><button class="bt-x" @click="del('sops',s.id)" style="color:var(--rd)">×</button></td>
+</tr></template></tbody></table></div>
+<template x-if="modal==='sop'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>Add SOP</h3>
+<div class="fg"><label class="fl">Title</label><input class="fi" x-model="form.title"></div>
+<div class="fg"><label class="fl">Category</label><input class="fi" x-model="form.category"></div>
+<div class="fg"><label class="fl">Content</label><textarea class="fi" x-model="form.content" rows="6"></textarea></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button class="bt bt-p" @click="sub('sops')" style="flex:1">Create</button><button class="bt bt-s" @click="modal=null">Cancel</button></div>
+</div></div></template>
+</div>
+
+<!-- ═══════════ LEADS ═══════════ -->
+<div x-show="pg==='leads'" class="fade-in">
+<div class="fb" style="margin-bottom:14px"><button class="bt bt-p" @click="modal='lead';form={source:'manual',status:'new'}">+ Add Lead</button></div>
+<div class="tbl-wrap"><table><thead><tr><th>Company</th><th>Industry</th><th>Region</th><th>Country</th><th>Score</th><th>Est MRR</th><th>Status</th><th></th></tr></thead>
+<tbody><template x-for="l in leads" :key="l.id"><tr style="cursor:pointer" @click="editItem('lead',l)">
+<td style="font-weight:500" x-text="l.company_name"></td><td x-text="l.industry||'—'"></td><td x-text="l.location_region||'—'"></td><td x-text="l.location_country||'—'"></td>
+<td><span class="bg" :class="l.score>=70?'bg-gn':l.score>=40?'bg-am':'bg-mt'" x-text="l.score+'/100'"></span></td>
+<td style="color:var(--gn)" x-text="'£'+fm(l.estimated_mrr)"></td>
+<td><span class="bg" :class="l.status==='won'?'bg-gn':l.status==='lost'?'bg-rd':'bg-ac'" x-text="l.status"></span></td>
+<td class="fc" style="gap:4px" @click.stop><button class="bt-x" @click="editItem('lead',l)">Edit</button><button class="bt-x" @click="del('leads',l.id)" style="color:var(--rd)">×</button></td>
+</tr></template></tbody></table></div>
+<template x-if="modal==='lead'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>Add Lead</h3>
+<div class="g2"><div class="fg"><label class="fl">Company</label><input class="fi" x-model="form.company_name"></div><div class="fg"><label class="fl">Industry</label><input class="fi" x-model="form.industry"></div></div>
+<div class="g2"><div class="fg"><label class="fl">Website</label><input class="fi" x-model="form.website"></div><div class="fg"><label class="fl">Size</label><select class="fi" x-model="form.company_size"><option value="">Unknown</option><option>1-10</option><option>11-50</option><option>51-200</option><option>201-1000</option><option>1000+</option></select></div></div>
+<div class="g2"><div class="fg"><label class="fl">Region</label><input class="fi" x-model="form.location_region" placeholder="e.g. Europe, Asia Pacific"></div><div class="fg"><label class="fl">Country</label><input class="fi" x-model="form.location_country"></div></div>
+<div class="g2"><div class="fg"><label class="fl">Contact Name</label><input class="fi" x-model="form.contact_name"></div><div class="fg"><label class="fl">Contact Email</label><input class="fi" x-model="form.contact_email"></div></div>
+<div class="g2"><div class="fg"><label class="fl">Source</label><select class="fi" x-model="form.source"><option>manual</option><option>website</option><option>referral</option><option>linkedin</option><option>cold_outreach</option></select></div><div class="fg"><label class="fl">Status</label><select class="fi" x-model="form.status"><option>new</option><option>contacted</option><option>qualified</option><option>proposal</option><option>won</option><option>lost</option></select></div></div>
+<div class="fg"><label class="fl">Notes</label><textarea class="fi" x-model="form.notes" rows="2"></textarea></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button class="bt bt-p" @click="sub('leads')" style="flex:1">Create</button><button class="bt bt-s" @click="modal=null">Cancel</button></div>
+</div></div></template>
+</div>
+
+<!-- ═══════════ STAFF ═══════════ -->
+<div x-show="pg==='staff'" class="fade-in">
+<div class="fb" style="margin-bottom:14px"><button class="bt bt-p" @click="modal='staff';form={status:'active',portal_enabled:true,skills:[],languages:[]}">+ Add Staff</button></div>
+<div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Role</th><th>Region</th><th>Country</th><th>Score</th><th>Rate</th><th>Status</th><th></th></tr></thead>
+<tbody><template x-for="s in staffList" :key="s.id"><tr style="cursor:pointer" @click="editItem('staff',s)">
+<td><div style="display:flex;align-items:center;gap:6px"><span class="pres" :class="{'pres-on':s.presence==='online','pres-off':!s.presence||s.presence==='offline'}"></span><span style="font-weight:500" x-text="s.full_name"></span></div></td>
+<td x-text="s.role||'—'"></td><td x-text="s.location_region||'—'"></td><td x-text="s.location_country||'—'"></td>
+<td><span class="bg" :class="(s.overall_score||80)>=80?'bg-gn':(s.overall_score||80)>=60?'bg-am':'bg-rd'" x-text="(s.overall_score||80)+'/100'"></span></td>
+<td x-text="'$'+(s.hourly_rate||0)+'/hr'"></td>
+<td><span class="bg" :class="s.status==='active'?'bg-gn':'bg-mt'" x-text="s.status"></span></td>
+<td class="fc" style="gap:4px" @click.stop><button class="bt-x" @click="editItem('staff',s)">Edit</button><button class="bt-x" @click="del('staff',s.id)" style="color:var(--rd)">×</button><button class="bt-x" style="color:var(--pr)" @click="staffToTalent(s.id)">→VA</button></td>
+</tr></template></tbody></table></div>
+<template x-if="modal==='staff'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>Add Staff</h3>
+<div class="g2"><div class="fg"><label class="fl">Full Name</label><input class="fi" x-model="form.full_name"></div><div class="fg"><label class="fl">Email</label><input class="fi" x-model="form.email"></div></div>
+<div class="g2"><div class="fg"><label class="fl">Role</label><input class="fi" x-model="form.role" placeholder="e.g. Operations Manager"></div><div class="fg"><label class="fl">Department</label><input class="fi" x-model="form.department"></div></div>
+<div class="g2"><div class="fg"><label class="fl">Region</label><input class="fi" x-model="form.location_region" placeholder="e.g. Europe"></div><div class="fg"><label class="fl">Country</label><input class="fi" x-model="form.location_country"></div></div>
+<div class="g2"><div class="fg"><label class="fl">City</label><input class="fi" x-model="form.location_city"></div><div class="fg"><label class="fl">Timezone</label><input class="fi" x-model="form.timezone" placeholder="e.g. Europe/London"></div></div>
+<div class="g2"><div class="fg"><label class="fl">Hourly Rate ($)</label><input class="fi" type="number" x-model="form.hourly_rate"></div><div class="fg"><label class="fl">Capacity (hrs/wk)</label><input class="fi" type="number" x-model="form.weekly_capacity_hours" placeholder="40"></div></div>
+<div class="fg"><label class="fl">Skills (comma separated)</label><input class="fi" x-model="form._skills" @change="form.skills=form._skills?form._skills.split(',').map(s=>s.trim()):[]"></div>
+<div class="g2"><div class="fg"><label class="fl">Phone</label><input class="fi" x-model="form.phone"></div><div class="fg"><label class="fl">Salary</label><input class="fi" type="number" x-model="form.salary"></div></div>
+<div class="fg"><label class="fl">Bio</label><textarea class="fi" x-model="form.bio" rows="2"></textarea></div>
+<div class="g2"><div class="fg"><label class="fl">Login ID</label><input class="fi" x-model="form.login_id" placeholder="auto-generated"></div><div class="fg"><label class="fl">Portal Password</label><input class="fi" x-model="form.portal_password" placeholder="Staff2026!"></div></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button class="bt bt-p" @click="sub('staff')" style="flex:1">Create</button><button class="bt bt-s" @click="modal=null">Cancel</button></div>
+</div></div></template>
+</div>
+
+<!-- ═══════════ TEAMS ═══════════ -->
+<div x-show="pg==='teams'" class="fade-in">
+
+<!-- Filter bar -->
+<div class="fb" style="margin-bottom:14px;flex-wrap:wrap">
+<div class="fc" style="gap:6px;flex-wrap:wrap">
+<template x-for="s in [{k:'all',l:'All'},{k:'active',l:'Active'},{k:'on_hold',l:'On Hold'},{k:'archived',l:'Archived'}]" :key="s.k"><button class="bt-x" :style="teamStatusFilter===s.k?'background:var(--ac);color:#fff;border-color:var(--ac)':''" @click="teamStatusFilter=s.k;loadTeams()" x-text="s.l"></button></template>
+<input class="fi" style="width:180px;font-size:12px;padding:7px 12px" x-model="teamSearch" placeholder="Search teams...">
+<input class="fi" style="width:160px;font-size:12px;padding:7px 12px" x-model="teamTagFilter" placeholder="Filter by tag...">
+<select class="fi" style="width:140px;font-size:12px;padding:7px 12px" x-model="teamSort">
+<option value="recent">Recent</option><option value="name">Name</option><option value="members">Members</option><option value="capacity">Capacity</option>
+</select>
+</div>
+<button class="bt bt-p" @click="openCreateTeam()">+ Create Team</button>
+</div>
+
+<!-- Team cards -->
+<template x-for="t in filteredTeams()" :key="t.id">
+<div class="cd" style="margin-bottom:12px;padding:0;overflow:hidden;position:relative">
+<!-- Colour ribbon -->
+<div :style="'position:absolute;left:0;top:0;bottom:0;width:4px;background:'+(t.color||'#3b9eff')"></div>
+<div style="padding:16px 20px 16px 24px">
+<!-- Header -->
+<div class="fb" style="margin-bottom:8px">
+<div style="flex:1;min-width:0">
+<div class="fc" style="gap:8px;flex-wrap:wrap">
+<span style="font-size:20px" x-text="t.icon||'👥'"></span>
+<strong style="font-size:15px" x-text="t.name"></strong>
+<span class="bg" :class="t.status==='active'?'bg-gn':t.status==='on_hold'?'bg-am':'bg-mt'" x-text="(t.status||'active').replace('_',' ')"></span>
+<span x-show="t.client" class="bg bg-ac" style="font-size:9px" x-text="t.client?.name"></span>
+<span x-show="t.department" class="bg bg-pr" style="font-size:9px" x-text="t.department?.name"></span>
+</div>
+<div x-show="t.description" style="font-size:11px;color:var(--t3);margin-top:4px" x-text="t.description"></div>
+<div x-show="(t.tags||[]).length" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">
+<template x-for="tag in (t.tags||[])"><span class="bg bg-bl" style="font-size:9px" x-text="'#'+tag"></span></template>
+</div>
+</div>
+<div class="fc" style="gap:4px">
+<button class="bt-x" @click="openEditTeam(t)">Edit</button>
+<button class="bt-x" @click="toggleTeamStats(t.id)" x-text="teamStatsOpen[t.id]?'Hide Stats':'Stats'"></button>
+<button class="bt-x" x-show="t.status!=='archived'" @click="archiveTeam(t.id)">Archive</button>
+<button class="bt-x" x-show="t.status==='archived'" @click="unarchiveTeam(t.id)" style="color:var(--gn)">Unarchive</button>
+<button class="bt-x" @click="delTeam(t.id)" style="color:var(--rd)">×</button>
+</div>
+</div>
+
+<!-- Meeting + capacity indicators -->
+<div class="fc" style="gap:12px;font-size:11px;color:var(--t3);margin-top:6px;flex-wrap:wrap">
+<span x-show="t.meeting_cadence&&t.meeting_cadence!=='none'">📅 <span x-text="t.meeting_cadence"></span><span x-show="t.meeting_day"> <span x-text="t.meeting_day"></span></span><span x-show="t.meeting_time"> @ <span x-text="t.meeting_time"></span></span></span>
+<span x-show="t.capacity_hours">⏱️ <span x-text="t.capacity_hours"></span>h/wk</span>
+<span x-show="t.hourly_rate">💷 £<span x-text="t.hourly_rate"></span>/hr</span>
+<span x-show="(t.sop_ids||[]).length">📋 <span x-text="(t.sop_ids||[]).length"></span> SOPs</span>
+<span x-show="t.slack_channel">💬 <a :href="t.slack_channel" target="_blank" style="color:var(--ac)" x-text="'Slack'"></a></span>
+</div>
+
+<!-- Goals -->
+<div x-show="t.goals" style="margin-top:8px;padding:8px 10px;background:var(--s1);border-left:2px solid var(--ac);border-radius:4px;font-size:11px;color:var(--t2);white-space:pre-wrap" x-text="t.goals"></div>
+
+<!-- KPIs -->
+<div x-show="(t.kpis||[]).length" style="margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px">
+<template x-for="kpi in (t.kpis||[])"><div style="padding:8px 10px;background:var(--s1);border:1px solid var(--b);border-radius:6px"><div style="font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:.5px" x-text="kpi.name"></div><div style="font-size:13px;font-weight:600;margin-top:2px"><span x-text="kpi.current||'—'"></span> <span style="color:var(--t4);font-size:10px">/ <span x-text="kpi.target||'—'"></span></span></div></div></template>
+</div>
+
+<!-- Expandable stats -->
+<div x-show="teamStatsOpen[t.id]" style="margin-top:10px;padding:12px;background:var(--s1);border:1px solid var(--b);border-radius:8px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;font-size:11px">
+<div><div style="color:var(--t4);font-size:9px;text-transform:uppercase">Members</div><div style="font-size:16px;font-weight:700" x-text="(teamStatsData[t.id]?.member_count)||0"></div></div>
+<div><div style="color:var(--t4);font-size:9px;text-transform:uppercase">Weekly Hours</div><div style="font-size:16px;font-weight:700" x-text="(teamStatsData[t.id]?.total_weekly_hours)||0"></div></div>
+<div><div style="color:var(--t4);font-size:9px;text-transform:uppercase">Utilisation</div><div style="font-size:16px;font-weight:700" :style="(teamStatsData[t.id]?.utilization_pct||0)>100?'color:var(--rd)':''" x-text="((teamStatsData[t.id]?.utilization_pct)||0)+'%'"></div></div>
+<div><div style="color:var(--t4);font-size:9px;text-transform:uppercase">Avg Score</div><div style="font-size:16px;font-weight:700" x-text="(teamStatsData[t.id]?.avg_score)||0"></div></div>
+<div><div style="color:var(--t4);font-size:9px;text-transform:uppercase">Tasks (Mo)</div><div style="font-size:16px;font-weight:700" x-text="(teamStatsData[t.id]?.tasks_this_month)||0"></div></div>
+<div><div style="color:var(--t4);font-size:9px;text-transform:uppercase">Completed</div><div style="font-size:16px;font-weight:700" x-text="((teamStatsData[t.id]?.completion_rate)||0)+'%'"></div></div>
+<div><div style="color:var(--t4);font-size:9px;text-transform:uppercase">Monthly Billable</div><div style="font-size:16px;font-weight:700;color:var(--gn)" x-text="'£'+fm((teamStatsData[t.id]?.monthly_billable)||0)"></div></div>
+</div>
+</div>
+
+<!-- Members -->
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px"><template x-for="m in t.members" :key="m.id"><div style="display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--s2);border-radius:8px;border:1px solid var(--b)"><span style="font-size:12px;font-weight:500" x-text="m.name"></span><span class="bg bg-mt" style="font-size:9px" x-text="m.role_in_team||'Member'"></span><button class="bt-x" style="font-size:9px;padding:2px 4px;color:var(--ac)" @click="toggleTeamLead(t.id,m.id)" x-text="m.is_lead?'★ Lead':'Make Lead'"></button><button style="background:none;border:none;color:var(--t4);cursor:pointer;font-size:10px" @click="rmMember(t.id,m.id)">×</button></div></template></div>
+<div style="margin-top:10px;display:flex;gap:6px"><select class="fi" style="width:200px;font-size:12px;padding:6px 10px" x-model="t._addId"><option value="">Add talent...</option><template x-for="ta in talent"><option :value="ta.id" x-text="ta.full_name"></option></template></select><button class="bt bt-s" style="font-size:11px;padding:6px 12px" @click="addMember(t.id,parseInt(t._addId));t._addId=''">Add</button></div>
+</div>
+</div>
+</template>
+<div x-show="!teamsList.length" class="empty">No teams yet. Click Create Team to start.</div>
+
+<!-- Create/Edit Modal -->
+<template x-if="modal==='team'"><div class="mo" @click.self="modal=null"><div class="mo-c" style="max-width:640px"><h3 x-text="form.id?'Edit Team':'Create Team'"></h3>
+
+<div class="fg"><label class="fl">Team Name</label><input class="fi" x-model="form.name" placeholder="e.g. Night Shift Support"></div>
+
+<div class="g2">
+<div class="fg"><label class="fl">Icon</label>
+<div class="fc" style="gap:4px;flex-wrap:wrap;margin-bottom:4px">
+<template x-for="ic in ['👥','🚀','🎯','⚡','💼','🛠️','📊','🔥','⭐','🌙','🎨','💻','📞','🎧','🛒','💡']"><button type="button" class="bt-x" style="font-size:18px;padding:4px 8px" :style="form.icon===ic?'background:var(--ac);border-color:var(--ac)':''" @click="form.icon=ic" x-text="ic"></button></template>
+</div>
+<input class="fi" x-model="form.icon" placeholder="Or paste custom emoji" maxlength="4" style="font-size:14px"></div>
+<div class="fg"><label class="fl">Colour</label>
+<div class="fc" style="gap:4px;flex-wrap:wrap;margin-bottom:4px">
+<template x-for="col in ['#3b9eff','#34d058','#ff5c50','#ffda44','#c77dff','#6ed8ff','#ff9500','#a0a0a8']"><button type="button" :style="'background:'+col+';width:28px;height:28px;border-radius:6px;border:2px solid '+(form.color===col?'#fff':'transparent')" @click="form.color=col"></button></template>
+</div>
+<input class="fi" type="text" x-model="form.color" placeholder="#3b9eff" style="font-size:12px" maxlength="7"></div>
+</div>
+
+<div class="g2">
+<div class="fg"><label class="fl">Status</label><select class="fi" x-model="form.status"><option value="active">Active</option><option value="on_hold">On Hold</option><option value="archived">Archived</option></select></div>
+<div class="fg"><label class="fl">Client (optional)</label><select class="fi" x-model.number="form.client_id"><option value="">None</option><template x-for="c in clients"><option :value="c.id" x-text="c.name"></option></template></select></div>
+</div>
+
+<div class="fg"><label class="fl">Description</label><textarea class="fi" x-model="form.description" rows="2" placeholder="What does this team do?"></textarea></div>
+
+<div class="fg"><label class="fl">Goals</label><textarea class="fi" x-model="form.goals" rows="2" placeholder="What is this team trying to achieve? (long-term objectives)"></textarea></div>
+
+<div class="fg"><label class="fl">Tags (comma-separated)</label><input class="fi" :value="(form.tags||[]).join(', ')" @input="form.tags=$event.target.value.split(',').map(s=>s.trim()).filter(Boolean)" placeholder="e.g. support, priority, night-shift"></div>
+
+<div class="cd-t" style="margin:16px 0 8px">Meeting Cadence</div>
+<div class="g2">
+<div class="fg"><label class="fl">Frequency</label><select class="fi" x-model="form.meeting_cadence"><option value="none">None</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="biweekly">Bi-weekly</option><option value="monthly">Monthly</option></select></div>
+<div class="fg" x-show="form.meeting_cadence&&form.meeting_cadence!=='none'&&form.meeting_cadence!=='daily'"><label class="fl">Day</label><select class="fi" x-model="form.meeting_day"><option value="">—</option><option>monday</option><option>tuesday</option><option>wednesday</option><option>thursday</option><option>friday</option><option>saturday</option><option>sunday</option></select></div>
+</div>
+<div class="fg" x-show="form.meeting_cadence&&form.meeting_cadence!=='none'"><label class="fl">Time (HH:MM)</label><input class="fi" x-model="form.meeting_time" placeholder="14:00" maxlength="5"></div>
+
+<div class="cd-t" style="margin:16px 0 8px">Capacity & Billing</div>
+<div class="g2">
+<div class="fg"><label class="fl">Capacity (hrs/week)</label><input class="fi" type="number" x-model.number="form.capacity_hours" placeholder="40"></div>
+<div class="fg"><label class="fl">Hourly Rate (£)</label><input class="fi" type="number" x-model.number="form.hourly_rate" placeholder="25" step="0.5"></div>
+</div>
+
+<div class="cd-t" style="margin:16px 0 8px">KPIs (up to 3)</div>
+<template x-for="i in [0,1,2]" :key="i">
+<div class="g3" style="grid-template-columns:2fr 1fr 1fr;gap:6px;margin-bottom:6px">
+<input class="fi" style="font-size:12px" :value="(form.kpis||[])[i]?.name||''" @input="ensureKpi(i);form.kpis[i].name=$event.target.value" placeholder="KPI name">
+<input class="fi" style="font-size:12px" :value="(form.kpis||[])[i]?.target||''" @input="ensureKpi(i);form.kpis[i].target=$event.target.value" placeholder="Target">
+<input class="fi" style="font-size:12px" :value="(form.kpis||[])[i]?.current||''" @input="ensureKpi(i);form.kpis[i].current=$event.target.value" placeholder="Current">
+</div>
+</template>
+
+<div class="cd-t" style="margin:16px 0 8px">Integrations & Notes</div>
+<div class="fg"><label class="fl">Slack Channel URL</label><input class="fi" x-model="form.slack_channel" placeholder="https://workspace.slack.com/channels/..."></div>
+<div class="fg"><label class="fl">Internal Notes (admin only)</label><textarea class="fi" x-model="form.notes" rows="2"></textarea></div>
+
+<div x-show="!form.id" class="fg"><label class="fl">Add Members</label><select class="fi" multiple x-model="form._memberIds" style="height:100px"><template x-for="t in talent"><option :value="t.id" x-text="t.full_name+' — '+(t.role||'')"></option></template></select><div style="font-size:10px;color:var(--t4);margin-top:4px">Hold Ctrl/Cmd to select multiple</div></div>
+
+<div style="display:flex;gap:8px;margin-top:16px"><button class="bt bt-p" @click="form.id?saveTeamEdit():createTeamFull()" style="flex:1" x-text="form.id?'Save Changes':'Create Team'"></button><button class="bt bt-s" @click="modal=null">Cancel</button></div>
+</div></div></template>
+</div>
+
+<!-- ═══════════ LEADERBOARD ═══════════ -->
+<div x-show="pg==='leaderboard'" class="fade-in">
+<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Name</th><th>Role</th><th>Country</th><th>Score</th><th>Tasks</th><th>Tickets</th><th>Util</th></tr></thead>
+<tbody><template x-for="t in lboard" :key="t.id"><tr>
+<td><span x-text="t.badge||t.rank"></span></td><td style="font-weight:500" x-text="t.name"></td><td x-text="t.role||'—'"></td><td x-text="t.country||'—'"></td>
+<td><span class="bg" :class="t.score>=80?'bg-gn':t.score>=60?'bg-am':'bg-rd'" x-text="t.score+'/100'"></span></td>
+<td x-text="t.tasks_done"></td><td x-text="t.tickets_resolved"></td><td x-text="t.utilization+'%'"></td>
+</tr></template></tbody></table></div>
+</div>
+
+<!-- ═══════════ FINANCE ═══════════ -->
+<div x-show="pg==='finance'" class="fade-in">
+<div class="kg"><div class="kp"><div class="kp-l">Revenue</div><div class="kp-v" style="color:var(--gn)" x-text="'£'+fm(fin?.revenue)"></div></div><div class="kp"><div class="kp-l">Expenses</div><div class="kp-v" style="color:var(--rd)" x-text="'£'+fm(fin?.expenses)"></div></div><div class="kp"><div class="kp-l">Profit</div><div class="kp-v" x-text="'£'+fm(fin?.profit)"></div></div><div class="kp"><div class="kp-l">Margin</div><div class="kp-v" x-text="(fin?.margin||0).toFixed(0)+'%'"></div></div></div>
+<div class="fb" style="margin-bottom:14px"><h3 style="font-size:14px">Invoices</h3><button class="bt bt-p" @click="modal='invoice';form={currency:'GBP',status:'draft',line_items:[]}">+ Invoice</button></div>
+<div class="tbl-wrap" style="margin-bottom:20px"><table><thead><tr><th>Ref</th><th>Client</th><th>Amount</th><th>Status</th><th>Due</th><th></th></tr></thead>
+<tbody><template x-for="inv in invoices" :key="inv.id"><tr><td class="mono" style="font-size:11px" x-text="inv.ref_code"></td><td x-text="cName(inv.client_id)"></td><td style="color:var(--gn)" x-text="'£'+fm(inv.amount)"></td><td><span class="bg" :class="inv.status==='paid'?'bg-gn':inv.status==='overdue'?'bg-rd':'bg-am'" x-text="inv.status"></span></td><td style="font-size:11px" x-text="inv.due_date?new Date(inv.due_date).toLocaleDateString('en-GB'):''"></td><td><button class="bt-x" @click="editItem('invoice',inv)">Edit</button><button class="bt-x" @click="manageFinanceFiles('invoice',inv.id)"><span x-show="(inv.attached_file_ids||[]).length">📎<span x-text="(inv.attached_file_ids||[]).length"></span></span><span x-show="!(inv.attached_file_ids||[]).length">📎</span></button><button class="bt-x" @click="del('finance/invoices',inv.id)" style="color:var(--rd)">×</button></td></tr></template></tbody></table></div>
+<div class="fb" style="margin-bottom:14px"><h3 style="font-size:14px">Expenses</h3><button class="bt bt-p" @click="modal='expense';form={currency:'GBP'}">+ Expense</button></div>
+<div class="tbl-wrap"><table><thead><tr><th>Category</th><th>Description</th><th>Amount</th><th>Recurring</th><th></th></tr></thead>
+<tbody><template x-for="ex in expenses" :key="ex.id"><tr><td x-text="ex.category"></td><td x-text="ex.description"></td><td style="color:var(--rd)" x-text="'£'+fm(ex.amount)"></td><td x-text="ex.recurring?'Yes':'No'"></td><td><button class="bt-x" @click="editItem('expense',ex)">Edit</button><button class="bt-x" @click="manageFinanceFiles('expense',ex.id)"><span x-show="(ex.attached_file_ids||[]).length">📎<span x-text="(ex.attached_file_ids||[]).length"></span></span><span x-show="!(ex.attached_file_ids||[]).length">📎</span></button><button class="bt-x" @click="del('finance/expenses',ex.id)" style="color:var(--rd)">×</button></td></tr></template></tbody></table></div>
+<template x-if="modal==='invoice'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>New Invoice</h3><div class="g2"><div class="fg"><label class="fl">Client</label><select class="fi" x-model="form.client_id"><template x-for="c in clients"><option :value="c.id" x-text="c.name"></option></template></select></div><div class="fg"><label class="fl">Amount</label><input class="fi" type="number" x-model="form.amount"></div></div><div class="g2"><div class="fg"><label class="fl">Due Date</label><input class="fi" type="date" x-model="form.due_date"></div><div class="fg"><label class="fl">Status</label><select class="fi" x-model="form.status"><option>draft</option><option>sent</option><option>paid</option><option>overdue</option></select></div></div><div class="fg"><label class="fl">Description</label><input class="fi" x-model="form.description"></div><button class="bt bt-p" @click="subFin('invoices')" style="width:100%;margin-top:8px">Create</button></div></div></template>
+<template x-if="modal==='expense'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3 x-text="form.id?'Edit Expense':'New Expense'"></h3><div class="g2"><div class="fg"><label class="fl">Category</label><input class="fi" x-model="form.category" placeholder="e.g. Software"></div><div class="fg"><label class="fl">Amount</label><input class="fi" type="number" x-model.number="form.amount"></div></div><div class="g2"><div class="fg"><label class="fl">Currency</label><select class="fi" x-model="form.currency"><option>GBP</option><option>USD</option><option>EUR</option></select></div><div class="fg"><label class="fl">Date</label><input class="fi" type="date" x-model="form.date"></div></div><div class="fg"><label class="fl">Description</label><textarea class="fi" x-model="form.description" rows="2"></textarea></div><div class="g2"><div class="fg"><label class="fl">Talent</label><select class="fi" x-model.number="form.talent_id"><option value="">None</option><template x-for="t in talent"><option :value="t.id" x-text="t.full_name"></option></template></select></div><div class="fg"><label class="fl">Recurring</label><select class="fi" x-model="form.recurring"><option :value="false">No</option><option :value="true">Yes</option></select></div></div><div style="display:flex;gap:8px;margin-top:8px"><button class="bt bt-p" @click="subFin('expenses')" style="flex:1">Save</button><button class="bt bt-s" @click="modal=null">Cancel</button></div></div></div></template>
+
+<!-- Finance attachment manager -->
+<template x-if="financeFileModal"><div class="mo" @click.self="financeFileModal=null"><div class="mo-c" style="max-width:560px"><h3>📎 Attach files to <span x-text="financeFileModal.type"></span> #<span x-text="financeFileModal.id"></span></h3>
+<div x-show="financeFiles.length" style="margin-bottom:16px">
+<div style="font-size:11px;color:var(--t3);margin-bottom:6px">CURRENTLY ATTACHED</div>
+<template x-for="f in financeFiles" :key="f.id"><div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--s1);border:1px solid var(--b);border-radius:6px;margin-bottom:4px;font-size:12px"><span style="flex:1;cursor:pointer" @click="previewFile(f)">📎 <span x-text="f.title||f.filename"></span> <span style="color:var(--t4);font-size:10px" x-text="'('+fmtSize(f.file_size_bytes)+')'"></span></span><button class="bt-x" style="color:var(--rd)" @click="detachFinanceFile(f.id)">×</button></div></template>
+</div>
+<div x-show="!financeFiles.length" class="empty" style="padding:20px;margin-bottom:16px">No files attached yet</div>
+<div class="cd-t" style="margin:0 0 8px 0">Add from library</div>
+<input class="fi" x-model="financeFileSearch" @input.debounce.300ms="loadFinanceLibraryFiles()" placeholder="Search library..." style="margin-bottom:10px">
+<div style="max-height:260px;overflow-y:auto">
+<template x-for="f in financeLibFiles||[]" :key="f.id"><div style="padding:10px;border-bottom:1px solid var(--b);cursor:pointer;display:flex;justify-content:space-between;align-items:center" @click="attachFinanceFile(f.id)"><span style="flex:1;font-size:12px"><strong x-text="f.title||f.filename"></strong><span style="color:var(--t4);font-size:10px;margin-left:6px" x-text="f.file_type"></span></span><button class="bt-x">+ Attach</button></div></template>
+<div x-show="!(financeLibFiles||[]).length" class="empty" style="padding:20px">No library files. Upload files on the Files page first.</div>
+</div>
+<button class="bt bt-s" style="width:100%;margin-top:12px" @click="financeFileModal=null">Close</button>
+</div></div></template>
+
+</div>
+
+<!-- ═══════════ TIMELOGS ═══════════ -->
+<div x-show="pg==='timelogs'" class="fade-in">
+<div class="fb" style="margin-bottom:14px"><button class="bt bt-p" @click="modal='timelog';form={}">+ Log Time</button><div class="fc" style="gap:4px"><button class="bt-x" :class="!tlFilterType?'bt-p':''" @click="tlFilterType=''">All</button><button class="bt-x" :class="tlFilterType==='talent'?'bt-p':''" @click="tlFilterType='talent'">Talent</button><button class="bt-x" :class="tlFilterType==='staff'?'bt-p':''" @click="tlFilterType='staff'">Staff</button></div></div>
+<div class="tbl-wrap"><table><thead><tr><th>Person</th><th>Type</th><th>Date</th><th>Duration</th><th></th></tr></thead>
+<tbody><template x-for="l in filteredTimeLogs" :key="l.id"><tr><td x-text="tlName(l.user_type,l.user_id)"></td><td><span class="bg bg-mt" x-text="l.user_type"></span></td><td x-text="l.date||'—'"></td><td x-text="(l.duration_minutes||0)+'m'"></td><td><button class="bt-x" @click="del('timelogs',l.id)" style="color:var(--rd)">×</button></td></tr></template></tbody></table></div>
+<template x-if="modal==='timelog'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>Log Time</h3><div class="g2"><div class="fg"><label class="fl">Type</label><select class="fi" x-model="form.user_type"><option>talent</option><option>staff</option></select></div><div class="fg"><label class="fl">Person ID</label><input class="fi" type="number" x-model="form.user_id"></div></div><div class="g2"><div class="fg"><label class="fl">Date</label><input class="fi" type="date" x-model="form.date"></div><div class="fg"><label class="fl">Minutes</label><input class="fi" type="number" x-model="form.duration_minutes"></div></div><button class="bt bt-p" @click="subTimelog()" style="width:100%;margin-top:8px">Log</button></div></div></template>
+</div>
+
+<!-- ═══════════ MESSAGES ═══════════ -->
+<div x-show="pg==='inbox'" class="fade-in">
+<div class="fb" style="margin-bottom:14px"><div class="fc" style="gap:4px"><button class="bt" :class="msgTab==='dm'?'bt-p':'bt-s'" @click="msgTab='dm'" style="font-size:11px;padding:8px 16px">Messages</button><button class="bt" :class="msgTab==='groups'?'bt-p':'bt-s'" @click="msgTab='groups';loadGroupChats()" style="font-size:11px;padding:8px 16px">Group Chats</button></div><button class="bt bt-p" @click="msgTab==='groups'?(modal='newgroup',form={name:'',members:[],_selected:{}}):showNewMsg=true" x-text="msgTab==='groups'?'+ New Group':'+ New Message'" style="font-size:11px;padding:8px 16px"></button></div>
+<div x-show="msgTab!=='groups'">
+<div style="display:grid;grid-template-columns:280px 1fr;gap:0;border:1px solid var(--b);border-radius:var(--rad);overflow:hidden;height:calc(100vh - 210px)">
+<div style="border-right:1px solid var(--b);overflow-y:auto">
+<div class="msg-list"><template x-for="t in msgThreads" :key="t.id"><div class="msg-item" :class="{'on':activeThread?.id===t.id}" @click="openMsgThread(t.id)"><div class="msg-av" x-text="(t.other_name||'?')[0]"></div><div class="msg-body"><div class="msg-name" x-text="t.title||t.other_name"></div><div class="msg-pre" x-text="t.last_message||'...'"></div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><div class="msg-time" x-text="t.last_at?new Date(t.last_at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''"></div><div class="unread-dot" x-show="t.unread>0"></div></div></div></template></div>
+</div>
+<div style="display:flex;flex-direction:column;height:100%">
+<div x-show="activeThread" style="padding:10px 16px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600" x-text="activeThread?.title||'Chat'"></span><button class="bt-x" style="color:var(--rd);font-size:10px" @click="deleteThread(activeThread.id)">Delete Thread</button></div>
+<div id="msgScroll" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px">
+<template x-for="m in activeMessages" :key="m.id"><div class="msg" :class="m.sender_type==='admin'?'msg-u':'msg-b'" :style="m.pinned?'border-left:2px solid var(--am)':''" style="position:relative">
+<div x-show="m.sender_type!=='admin'" style="font-size:10px;color:var(--t4);margin-bottom:4px" x-text="m.sender_name"></div>
+<div x-show="!m.deleted" x-text="m.content"></div>
+<div x-show="m.deleted" style="opacity:.5;font-style:italic">[deleted]</div>
+<template x-if="m.attachment"><div style="margin-top:6px;padding:6px 10px;background:rgba(0,0,0,.2);border-radius:6px;font-size:11px;cursor:pointer" @click="previewChatFile(m.attachment)"><span style="color:var(--ac)">📎</span> <span x-text="m.attachment.title||m.attachment.filename"></span> <span style="color:var(--t4)" x-text="'('+fmtSize(m.attachment.file_size_bytes)+')'"></span></div></template>
+<div style="font-size:9px;color:var(--t4);margin-top:4px;display:flex;justify-content:space-between;align-items:center">
+<span><span x-text="m.created_at?new Date(m.created_at).toLocaleString('en-GB'):''"></span><span x-show="m.edited" style="margin-left:6px">· edited</span></span>
+<span style="display:flex;gap:4px"><button style="background:none;border:none;color:var(--t4);cursor:pointer;font-size:10px" @click="pinMsg(m.id)" title="Pin">📌</button><button x-show="m.sender_type==='admin'&&!m.deleted" style="background:none;border:none;color:var(--t4);cursor:pointer;font-size:10px" @click="editAdminMsg(m)" title="Edit">✎</button><button style="background:none;border:none;color:var(--rd);cursor:pointer;font-size:10px" @click="delMsg(m.id)" title="Delete">×</button></span>
+</div>
+</div></template></div>
+<div x-show="pendingMsgAttach" style="padding:8px 16px;background:var(--s2);border-top:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;font-size:11px"><span>📎 <span x-text="pendingMsgAttach?.title"></span></span><button @click="pendingMsgAttach=null" style="background:none;border:none;color:var(--rd);cursor:pointer">×</button></div>
+<div class="chat-in" style="padding:12px 16px;display:flex;gap:6px" x-show="activeThread"><button class="bt bt-s" style="padding:10px 14px" @click="openMsgAttachPicker()">📎</button><input class="fi" x-model="msgInput" placeholder="Type a message..." @keydown.enter="sendMsg()" style="flex:1"><button class="bt bt-p" @click="sendMsg()">Send</button></div>
+</div></div>
+<template x-if="showNewMsg"><div class="mo" @click.self="showNewMsg=false"><div class="mo-c"><h3>New Message</h3>
+<div class="fg"><label class="fl">To</label><select class="fi" x-model="newMsgTo"><option value="">Select...</option><optgroup label="Talent"><template x-for="t in (msgContacts.talent||[])"><option :value="'talent:'+t.id" x-text="t.name"></option></template></optgroup><optgroup label="Staff"><template x-for="s in (msgContacts.staff||[])"><option :value="'staff:'+s.id" x-text="s.name"></option></template></optgroup></select></div>
+<div class="fg"><label class="fl">Message</label><textarea class="fi" x-model="newMsgText" rows="3"></textarea></div>
+<button class="bt bt-p" @click="sendNewMsg()" style="width:100%">Send</button></div></div></template>
+</div>
+<!-- Group Chats Tab -->
+<div x-show="msgTab==='groups'">
+<div style="display:grid;grid-template-columns:240px 1fr;gap:0;border:1px solid var(--b);border-radius:var(--rad);overflow:hidden;height:calc(100vh - 210px)">
+<div style="border-right:1px solid var(--b);overflow-y:auto"><template x-for="g in groupChats" :key="g.id"><div class="msg-item" :class="{'on':activeGroup?.id===g.id}" @click="openGroup(g)"><div class="msg-av" style="background:rgba(199,125,255,.1);color:var(--pr)" x-text="g.name[0]"></div><div class="msg-body"><div class="msg-name" x-text="g.name"></div><div class="msg-pre" x-text="(g.members||[]).length+' members'"></div></div></div></template><div x-show="!groupChats.length" class="empty" style="padding:20px">No groups</div></div>
+<div style="display:flex;flex-direction:column;height:100%">
+<div x-show="activeGroup" style="padding:10px 16px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600" x-text="activeGroup?.name||''"></span><div class="fc" style="gap:6px"><button class="bt-x" @click="renameGroup(activeGroup)">Rename</button><button class="bt-x" @click="delGroup(activeGroup.id)" style="color:var(--rd)">Delete</button></div></div>
+<div id="gcScroll" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px">
+<template x-for="m in groupMsgs" :key="m.id"><div class="msg" :class="m.sender_type==='admin'?'msg-u':'msg-b'" style="position:relative">
+<div x-show="m.sender_type!=='admin'" style="font-size:10px;color:var(--t4);margin-bottom:4px" x-text="m.sender_name"></div>
+<div x-show="!m.deleted" x-text="m.content"></div>
+<div x-show="m.deleted" style="opacity:.5;font-style:italic">[deleted]</div>
+<template x-if="m.attachment"><div style="margin-top:6px;padding:6px 10px;background:rgba(0,0,0,.2);border-radius:6px;font-size:11px;cursor:pointer" @click="previewChatFile(m.attachment)"><span style="color:var(--ac)">📎</span> <span x-text="m.attachment.title||m.attachment.filename"></span></div></template>
+<div style="font-size:9px;color:var(--t4);margin-top:4px;display:flex;justify-content:space-between">
+<span><span x-text="m.created_at?new Date(m.created_at).toLocaleString('en-GB'):''"></span><span x-show="m.edited" style="margin-left:6px">· edited</span></span>
+<span style="display:flex;gap:4px" x-show="m.sender_type==='admin'&&!m.deleted"><button style="background:none;border:none;color:var(--t4);cursor:pointer;font-size:10px" @click="editGroupMsg(m)" title="Edit">✎</button><button style="background:none;border:none;color:var(--rd);cursor:pointer;font-size:10px" @click="delGroupMsg(m.id)" title="Delete">×</button></span>
+</div>
+</div></template></div>
+<div x-show="pendingGCAttach" style="padding:8px 16px;background:var(--s2);border-top:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;font-size:11px"><span>📎 <span x-text="pendingGCAttach?.title"></span></span><button @click="pendingGCAttach=null" style="background:none;border:none;color:var(--rd);cursor:pointer">×</button></div>
+<div class="chat-in" style="padding:12px 16px;display:flex;gap:6px" x-show="activeGroup"><button class="bt bt-s" style="padding:10px 14px" @click="openGCAttachPicker()">📎</button><input class="fi" x-model="gcInput" placeholder="Message..." @keydown.enter="sendGroupMsg()" style="flex:1"><button class="bt bt-p" @click="sendGroupMsg()">Send</button></div>
+</div></div>
+<template x-if="modal==='newgroup'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>Create Group Chat</h3>
+<div class="fg"><label class="fl">Group Name</label><input class="fi" x-model="form.name"></div>
+<div class="fg"><label class="fl">Select Members</label><div style="max-height:200px;overflow-y:auto;border:1px solid var(--b);border-radius:8px;padding:8px">
+<template x-for="t in talent" :key="'gt'+t.id"><label style="display:flex;align-items:center;gap:6px;padding:4px 0;font-size:12px;cursor:pointer"><input type="checkbox" @change="form._selected['talent:'+t.id]=$event.target.checked"><span x-text="t.full_name+' (VA)'"></span></label></template>
+<template x-for="s in staffList" :key="'gs'+s.id"><label style="display:flex;align-items:center;gap:6px;padding:4px 0;font-size:12px;cursor:pointer"><input type="checkbox" @change="form._selected['staff:'+s.id]=$event.target.checked"><span x-text="s.full_name+' (Staff)'"></span></label></template>
+</div></div>
+<button class="bt bt-p" style="width:100%" @click="form.members=Object.entries(form._selected).filter(([k,v])=>v).map(([k])=>{const[t,i]=k.split(':');return{user_type:t,user_id:parseInt(i),user_name:(t==='talent'?talent:staffList).find(x=>x.id===parseInt(i))?.full_name||'?'}});createGroup()">Create</button>
+</div></div></template>
+</div>
+</div>
+
+<!-- ═══════════ GROUP CHATS ═══════════ -->
+<div x-show="pg==='groupchats'" class="fade-in">
+<div class="fb" style="margin-bottom:14px"><button class="bt bt-p" @click="modal='newgroup';form={name:'',members:[],_selected:{}}">+ Create Group</button></div>
+<div style="display:grid;grid-template-columns:240px 1fr;gap:0;border:1px solid var(--b);border-radius:var(--rad);overflow:hidden;height:calc(100vh - 210px)">
+<div style="border-right:1px solid var(--b);overflow-y:auto"><template x-for="g in groupChats" :key="g.id"><div class="msg-item" :class="{'on':activeGroup?.id===g.id}" @click="openGroup(g)"><div class="msg-av" style="background:rgba(199,125,255,.1);color:var(--pr)" x-text="g.name[0]"></div><div class="msg-body"><div class="msg-name" x-text="g.name"></div><div class="msg-pre" x-text="(g.members||[]).length+' members'"></div></div></div></template><div x-show="!groupChats.length" class="empty" style="padding:20px">No groups yet</div></div>
+<div style="display:flex;flex-direction:column;height:100%">
+<div x-show="activeGroup" style="padding:10px 16px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between"><span style="font-weight:600" x-text="activeGroup?.name||''"></span><button class="bt-x" @click="delGroup(activeGroup.id)" style="color:var(--rd)">Delete</button></div>
+<div id="gcScroll" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px">
+<template x-for="m in groupMsgs" :key="m.id"><div class="msg" :class="m.sender_type==='admin'?'msg-u':'msg-b'">
+<div x-show="m.sender_type!=='admin'" style="font-size:10px;color:var(--t4);margin-bottom:4px" x-text="m.sender_name"></div><div x-text="m.content"></div>
+<div style="font-size:9px;color:var(--t4);margin-top:4px" x-text="m.created_at?new Date(m.created_at).toLocaleString('en-GB'):''"></div>
+</div></template></div>
+<div class="chat-in" style="padding:12px 16px" x-show="activeGroup"><input class="fi" x-model="gcInput" placeholder="Message..." @keydown.enter="sendGroupMsg()" style="flex:1"><button class="bt bt-p" @click="sendGroupMsg()">Send</button></div>
+</div></div>
+<template x-if="modal==='newgroup'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>Create Group Chat</h3>
+<div class="fg"><label class="fl">Group Name</label><input class="fi" x-model="form.name"></div>
+<div class="fg"><label class="fl">Select Members</label><div style="max-height:200px;overflow-y:auto;border:1px solid var(--b);border-radius:8px;padding:8px">
+<template x-for="t in talent" :key="'gt'+t.id"><label style="display:flex;align-items:center;gap:6px;padding:4px 0;font-size:12px;cursor:pointer"><input type="checkbox" :value="t.id" @change="form._selected['talent:'+t.id]=$event.target.checked;$forceUpdate()"><span x-text="t.full_name+' (VA)'"></span></label></template>
+<template x-for="s in staffList" :key="'gs'+s.id"><label style="display:flex;align-items:center;gap:6px;padding:4px 0;font-size:12px;cursor:pointer"><input type="checkbox" :value="s.id" @change="form._selected['staff:'+s.id]=$event.target.checked;$forceUpdate()"><span x-text="s.full_name+' (Staff)'"></span></label></template>
+</div></div>
+<button class="bt bt-p" style="width:100%" @click="form.members=Object.entries(form._selected).filter(([k,v])=>v).map(([k])=>{const[t,i]=k.split(':');return{user_type:t,user_id:parseInt(i),user_name:(t==='talent'?talent:staffList).find(x=>x.id===parseInt(i))?.full_name||'?'}});createGroup()">Create</button>
+</div></div></template>
+</div>
+
+<!-- ═══════════ COMMUNITY ═══════════ -->
+<div x-show="pg==='community'" class="fade-in">
+<div class="fc" style="gap:6px;margin-bottom:14px;flex-wrap:wrap">
+<template x-for="ch in ['all','general','announcements','watercooler']"><button class="bt-x" :class="commCh===ch?'bt-p':''" @click="commCh=ch;loadCommunity()" x-text="ch==='all'?'All':'# '+ch"></button></template>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:14px;align-items:flex-end">
+<div style="flex:1"><textarea class="fi" x-model="commText" placeholder="Post a message..." rows="2" style="min-height:44px"></textarea></div>
+<select class="fi" x-model="commPostCh" style="width:140px;font-size:11px"><option value="general"># general</option><option value="announcements"># announcements</option><option value="watercooler"># watercooler</option></select>
+<button class="bt bt-p" @click="postCommunity()">Post</button>
+</div>
+<template x-for="p in commPosts" :key="p.id">
+<div class="cd" :style="p.pinned?'border-left:3px solid var(--am)':''">
+<div class="fb"><div class="fc" style="gap:8px"><strong style="font-size:13px" x-text="p.author_name"></strong><span class="bg bg-mt" style="font-size:9px" x-text="'# '+p.channel"></span><span x-show="p.pinned" style="font-size:10px">📌</span></div><span style="font-size:10px;color:var(--t4)" x-text="p.created_at?new Date(p.created_at).toLocaleString('en-GB'):''"></span></div>
+<div style="font-size:13px;color:var(--t2);margin:10px 0;white-space:pre-wrap" x-text="p.content"></div>
+<div class="fc" style="gap:6px"><button class="bt-x" @click="pinPost(p.id)" x-text="p.pinned?'Unpin':'Pin'"></button><button class="bt-x" @click="p._showReply=!p._showReply" x-text="'Reply ('+(p._comments||[]).length+')'"></button><button class="bt-x" @click="delPost(p.id)" style="color:var(--rd)">Delete</button></div>
+<div x-show="p._showReply" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--b)">
+<template x-for="c in (p._comments||[])"><div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:12px"><strong style="color:var(--ac)" x-text="c.author_name"></strong> <span style="color:var(--t2)" x-text="c.content"></span></div></template>
+<div style="display:flex;gap:6px;margin-top:6px"><input class="fi" style="font-size:12px;padding:8px" x-model="p._newComment" placeholder="Reply..." @keydown.enter="postComment(p)"><button class="bt bt-p" style="font-size:11px;padding:8px 14px" @click="postComment(p)">Send</button></div>
+</div>
+</div></template>
+</div>
+
+<!-- ═══════════ UPDATES ═══════════ -->
+<div x-show="pg==='updates'" class="fade-in">
+<div class="fb" style="margin-bottom:14px"><button class="bt bt-p" @click="modal='update';form={target_type:'all',priority:'normal'}">+ New Update</button></div>
+<template x-for="u in portalUpdates" :key="u.id"><div class="cd"><div class="fb"><strong x-text="u.title"></strong><div class="fc" style="gap:4px"><span class="bg" :class="u.priority==='urgent'?'bg-rd':'bg-mt'" x-text="u.priority"></span><span class="bg bg-ac" x-text="u.target_type"></span><button class="bt-x" @click="delUpdate(u.id)" style="color:var(--rd)">×</button></div></div><div style="font-size:12px;color:var(--t2);margin-top:6px" x-text="u.content"></div></div></template>
+<template x-if="modal==='update'"><div class="mo" @click.self="modal=null"><div class="mo-c"><h3>Portal Update</h3><div class="g2"><div class="fg"><label class="fl">Title</label><input class="fi" x-model="form.title"></div><div class="fg"><label class="fl">Target</label><select class="fi" x-model="form.target_type"><option>all</option><option>client</option><option>talent</option><option>staff</option></select></div></div><div class="fg"><label class="fl">Content</label><textarea class="fi" x-model="form.content" rows="3"></textarea></div><button class="bt bt-p" @click="subUpdate()" style="width:100%">Publish</button></div></div></template>
+</div>
+
+<!-- ═══════════ TALENT DMs ═══════════ -->
+<!-- ═══════════ AI ═══════════ -->
+<div x-show="pg==='ai'" class="fade-in">
+<div class="fc" style="margin-bottom:16px;gap:6px"><template x-for="t in ['chat','conversations']"><button class="bt" :class="aiTab===t?'bt-p':'bt-s'" @click="aiTab=t;if(t==='conversations')loadConvs()" style="font-size:11px;padding:8px 16px;text-transform:capitalize" x-text="t"></button></template></div>
+<div x-show="aiTab==='chat'" class="chat"><div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap"><template x-for="e in ['ceo','coo','cfo','cmo','cro','cto','chro']"><button class="exec-t" :class="{'on':aiEx===e}" @click="aiEx=e" x-text="e.toUpperCase()"></button></template><div style="flex:1"></div><button class="bt bt-s" style="font-size:10px" @click="saveConv()" x-show="aiMsgs.length">Save</button><button class="bt bt-s" style="font-size:10px" @click="aiMsgs=[]" x-show="aiMsgs.length">Clear</button></div><div class="msgs" id="aiM"><template x-for="m in aiMsgs"><div class="msg" :class="m.r==='u'?'msg-u':'msg-b'"><div x-html="m.r==='b'?md(m.t):m.t"></div><div style="font-size:9px;opacity:.5;margin-top:6px" x-text="m.ts||''"></div></div></template><div x-show="aiL" class="msg msg-b ld" style="color:var(--t4)">Thinking…</div></div><div class="chat-in"><input class="fi" placeholder="Ask the AI C-Suite…" x-model="aiIn" @keydown.enter="sendAI()" :disabled="aiL"><button class="bt bt-p" @click="sendAI()" :disabled="aiL||!aiIn.trim()">Send</button></div></div>
+<div x-show="aiTab==='conversations'"><template x-for="c in savedConvs"><div class="cd" style="cursor:pointer"><div class="fb" @click="loadConv(c.id)"><strong style="font-size:13px" x-text="c.title"></strong><div class="fc" style="gap:6px"><span class="bg bg-ac" x-text="c.executive?.toUpperCase()"></span><button class="bt-d" style="font-size:10px;padding:4px 10px" @click.stop="delConv(c.id)">Delete</button></div></div></div></template><div x-show="!savedConvs.length" class="empty">No saved conversations</div></div>
+</div>
+
+<!-- ═══════════ SIMULATOR ═══════════ -->
+<div x-show="pg==='simulator'" class="fade-in">
+<div class="cd"><div class="fc" style="flex-wrap:wrap;gap:12px"><div class="fg" style="margin:0"><label class="fl">Scenario</label><select class="fi" style="width:150px" x-model="simScenario"><option>conservative</option><option>moderate</option><option>aggressive</option></select></div><div class="fg" style="margin:0"><label class="fl">Months</label><select class="fi" style="width:90px" x-model.number="simMonths"><option value="6">6</option><option value="12">12</option><option value="24">24</option></select></div><button class="bt bt-p" @click="runSim()" :disabled="simL" x-text="simL?'Running…':'Run'" style="margin-top:16px"></button></div></div>
+<div x-show="simResult"><div class="kg"><div class="kp"><div class="kp-l">End MRR</div><div class="kp-v" x-text="'£'+fm(simResult?.end?.mrr)"></div></div><div class="kp"><div class="kp-l">End ARR</div><div class="kp-v" x-text="'£'+fm(simResult?.end?.arr)"></div></div><div class="kp"><div class="kp-l">Profit</div><div class="kp-v" style="color:var(--gn)" x-text="'£'+fm(simResult?.end?.profit)"></div></div></div><div class="cd"><span class="cd-t">Summary</span><div style="font-size:13px;line-height:1.8;color:var(--t2)" x-html="md(simResult?.narrative||'')"></div></div></div>
+</div>
+
+<!-- ═══════════ DOC GENERATOR ═══════════ -->
+<div x-show="pg==='generator'" class="fade-in">
+<div class="cd"><div class="fg"><label class="fl">Document Type</label><select class="fi" x-model="genDocType"><option value="">Select…</option><option value="proposal">Proposal</option><option value="contract">Contract</option><option value="onboarding_plan">Onboarding Plan</option><option value="job_description">Job Description</option><option value="sop">SOP</option><option value="cold_email">Cold Email</option><option value="follow_up_email">Follow-up Email</option><option value="client_update_email">Client Update</option><option value="welcome_email">Welcome Email</option><option value="invoice_email">Invoice Email</option><option value="kpi_framework">KPI Framework</option><option value="sla_template">SLA Template</option></select></div><div class="fg"><label class="fl">Context</label><textarea class="fi" x-model="genDocCtx"></textarea></div><button class="bt bt-p" @click="generateDoc()" :disabled="genDocL||!genDocType" x-text="genDocL?'Generating…':'Generate'"></button></div>
+<div x-show="genDocResult" class="cd"><div class="fb" style="margin-bottom:12px"><span class="cd-t" style="margin:0;color:var(--ac)" x-text="genDocType?.replace(/_/g,' ')?.toUpperCase()"></span><button class="bt bt-s" style="font-size:10px" @click="navigator.clipboard.writeText(genDocResult)">Copy</button></div><div style="white-space:pre-wrap;font-size:13px;line-height:1.8;color:var(--t2)" x-html="md(genDocResult)"></div></div>
+</div>
+
+<!-- ═══════════ FILES ═══════════ -->
+<div x-show="pg==='files'" class="fade-in">
+<div class="fb" style="margin-bottom:14px"><button class="bt bt-p" @click="modal='file';form={is_library:true,visible_to_all_talent:false,visible_to_all_staff:false,_selTalent:{},_selStaff:{},_selClient:{},_tagsStr:''}">+ Upload File</button><input class="fi" x-model="filesSearch" @input.debounce.300ms="loadFiles()" placeholder="Search library..." style="max-width:260px;font-size:12px;padding:8px 12px"><div class="fc" style="gap:4px"><button class="bt-x" :class="filesFilter==='all'?'bt-p':''" @click="filesFilter='all'">All</button><button class="bt-x" :class="filesFilter==='library'?'bt-p':''" @click="filesFilter='library'">Library</button><button class="bt-x" :class="filesFilter==='attached'?'bt-p':''" @click="filesFilter='attached'">Attached</button></div></div>
+<div class="tbl-wrap"><table><thead><tr><th>File</th><th>Type</th><th>Size</th><th>Library</th><th>Visibility</th><th>Uploaded By</th><th>Downloads</th><th></th></tr></thead>
+<tbody><template x-for="f in filesList.filter(x=>filesFilter==='all'||(filesFilter==='library'&&x.is_library)||(filesFilter==='attached'&&x.entity_id))" :key="f.id"><tr style="cursor:pointer" @click="previewFile(f)">
+<td><div style="font-weight:500" x-text="f.title||f.filename"></div><div x-show="f.description" style="font-size:10px;color:var(--t4);margin-top:2px" x-text="f.description"></div></td>
+<td x-text="f.file_type||'—'"></td>
+<td style="font-size:11px;color:var(--t3)" x-text="fmtSize(f.file_size_bytes)"></td>
+<td><span x-show="f.is_library" class="bg bg-pr" style="font-size:9px">Library</span></td>
+<td style="font-size:10px;color:var(--t3)"><span x-show="f.visible_to_all_talent" class="bg bg-ac" style="font-size:9px;margin-right:2px">All VAs</span><span x-show="f.visible_to_all_staff" class="bg bg-ac" style="font-size:9px;margin-right:2px">All Staff</span><span x-show="(f.visible_to_talent_ids||[]).length" x-text="(f.visible_to_talent_ids||[]).length+' VA'"></span> <span x-show="(f.visible_to_staff_ids||[]).length" x-text="(f.visible_to_staff_ids||[]).length+' staff'"></span> <span x-show="(f.visible_to_client_ids||[]).length" x-text="(f.visible_to_client_ids||[]).length+' client'"></span></td>
+<td x-text="f.uploaded_by_name"></td>
+<td style="font-size:11px;color:var(--t3)" x-text="f.download_count||0"></td>
+<td class="fc" style="gap:4px" @click.stop><button class="bt-x" @click="previewFile(f)">Open</button><button class="bt-x" @click="downloadAdminFile(f.id,f.filename)">Download</button><button class="bt-x" @click="delFile(f.id)" style="color:var(--rd)">×</button></td>
+</tr></template></tbody></table></div>
+<div x-show="!filesList.length" class="empty">No files yet. Click Upload to build your library.</div>
+
+<!-- Upload modal -->
+<template x-if="modal==='file'"><div class="mo" @click.self="modal=null"><div class="mo-c" style="max-width:640px"><h3>Upload to Library</h3>
+<div class="fg"><label class="fl">File</label><input type="file" class="fi" @change="handleFileUpload($event)"></div>
+<div class="fg"><label class="fl">Title</label><input class="fi" x-model="form.title" placeholder="Friendly title (e.g. Onboarding Checklist v2)"></div>
+<div class="fg"><label class="fl">Description</label><textarea class="fi" x-model="form.description" rows="2" placeholder="What is this file for? (used by search)"></textarea></div>
+<div class="fg"><label class="fl">Tags (comma separated)</label><input class="fi" x-model="form._tagsStr" placeholder="onboarding, sop, template"></div>
+<div class="fg"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px"><input type="checkbox" x-model="form.is_library"> Add to Library (available across the app)</label></div>
+<div x-show="form.is_library">
+<div class="cd-t" style="margin:14px 0 8px">Talent Access</div>
+<div class="fg"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px"><input type="checkbox" x-model="form.visible_to_all_talent"> Visible to all Talent</label></div>
+<div x-show="!form.visible_to_all_talent" class="fg"><label class="fl">Specific Talent</label><div style="max-height:100px;overflow-y:auto;border:1px solid var(--b);border-radius:8px;padding:8px"><template x-for="t in talent"><label style="display:flex;align-items:center;gap:6px;padding:3px 0;font-size:12px;cursor:pointer"><input type="checkbox" @change="form._selTalent[t.id]=$event.target.checked"><span x-text="t.full_name"></span></label></template><div x-show="!talent.length" style="font-size:11px;color:var(--t4)">No talent yet</div></div></div>
+<div class="cd-t" style="margin:14px 0 8px">Staff Access</div>
+<div class="fg"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px"><input type="checkbox" x-model="form.visible_to_all_staff"> Visible to all Staff</label></div>
+<div x-show="!form.visible_to_all_staff" class="fg"><label class="fl">Specific Staff</label><div style="max-height:100px;overflow-y:auto;border:1px solid var(--b);border-radius:8px;padding:8px"><template x-for="s in staffList"><label style="display:flex;align-items:center;gap:6px;padding:3px 0;font-size:12px;cursor:pointer"><input type="checkbox" @change="form._selStaff[s.id]=$event.target.checked"><span x-text="s.full_name"></span></label></template><div x-show="!staffList.length" style="font-size:11px;color:var(--t4)">No staff yet</div></div></div>
+<div class="cd-t" style="margin:14px 0 8px">Client Access</div>
+<div class="fg"><label class="fl">Send to Clients</label><div style="max-height:100px;overflow-y:auto;border:1px solid var(--b);border-radius:8px;padding:8px"><template x-for="c in clients"><label style="display:flex;align-items:center;gap:6px;padding:3px 0;font-size:12px;cursor:pointer"><input type="checkbox" @change="form._selClient[c.id]=$event.target.checked"><span x-text="c.name"></span></label></template><div x-show="!clients.length" style="font-size:11px;color:var(--t4)">No clients yet</div></div></div>
+</div>
+<div style="display:flex;gap:8px;margin-top:16px"><button class="bt bt-p" @click="subFile()" style="flex:1">Upload</button><button class="bt bt-s" @click="modal=null">Cancel</button></div>
+</div></div></template>
+
+</div>
+
+<!-- Preview modal (global - renders on any page) -->
+<template x-if="previewF"><div class="mo" @click.self="previewF=null;previewData=null"><div class="mo-c" style="max-width:900px;max-height:90vh;display:flex;flex-direction:column">
+<div class="fb" style="margin-bottom:12px"><div><strong x-text="previewF.title||previewF.filename" style="font-size:15px"></strong><div x-show="previewF.description" style="font-size:11px;color:var(--t3);margin-top:2px" x-text="previewF.description"></div></div><button class="bt bt-s" style="font-size:11px;padding:6px 12px" @click="downloadAdminFile(previewF.id,previewF.filename)">Download</button></div>
+<div x-show="!previewData" class="empty" style="flex:1">Loading preview...</div>
+<div x-show="previewData" style="flex:1;overflow:auto;background:rgba(0,0,0,.3);border-radius:10px;display:flex;align-items:center;justify-content:center;min-height:400px">
+  <template x-if="previewData&&previewKind==='image'"><img :src="'data:'+previewMime+';base64,'+previewData" style="max-width:100%;max-height:70vh;object-fit:contain"></template>
+  <template x-if="previewData&&previewKind==='pdf'"><iframe :src="'data:application/pdf;base64,'+previewData" style="width:100%;height:70vh;border:none;background:#fff"></iframe></template>
+  <template x-if="previewData&&previewKind==='text'"><pre style="white-space:pre-wrap;padding:20px;font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace;width:100%" x-text="previewText"></pre></template>
+  <template x-if="previewData&&previewKind==='other'"><div style="text-align:center;padding:40px"><div style="font-size:40px;margin-bottom:10px">📄</div><div style="font-size:13px;color:var(--t3);margin-bottom:14px">Preview not supported for this file type</div><button class="bt bt-p" @click="downloadAdminFile(previewF.id,previewF.filename)">Download to view</button></div></template>
+</div>
+<div style="font-size:11px;color:var(--t4);margin-top:8px;display:flex;gap:16px;flex-wrap:wrap"><span x-show="previewF.uploaded_by_name">Uploaded by <strong x-text="previewF.uploaded_by_name"></strong></span><span x-text="fmtSize(previewF.file_size_bytes)"></span><span x-show="previewF.download_count" x-text="'Downloaded '+(previewF.download_count||0)+' times'"></span></div>
+</div></div></template>
+
+<!-- File attach picker for chat (global - renders on any page) -->
+<template x-if="showMsgAttachPicker"><div class="mo" @click.self="showMsgAttachPicker=false"><div class="mo-c" style="max-width:560px"><h3>Attach File from Library</h3>
+<input class="fi" x-model="msgAttachSearch" @input.debounce.300ms="loadMsgAttachFiles()" placeholder="Search library..." style="margin-bottom:10px">
+<div style="max-height:400px;overflow-y:auto">
+<template x-for="f in msgAttachFiles||[]" :key="f.id"><div style="padding:10px;border-bottom:1px solid var(--b);cursor:pointer" @click="pickAttach(f)"><strong style="font-size:13px" x-text="f.title||f.filename"></strong><div x-show="f.description" style="font-size:11px;color:var(--t3);margin-top:2px" x-text="f.description"></div><div style="font-size:10px;color:var(--t4);margin-top:2px" x-text="f.file_type+' · '+fmtSize(f.file_size_bytes)"></div></div></template>
+<div x-show="!(msgAttachFiles||[]).length" class="empty">No files</div>
+</div>
+</div></div></template>
+
+<!-- ═══════════ ACTIVITY ═══════════ -->
+<div x-show="pg==='activity'" class="fade-in">
+<div class="tbl-wrap"><table><thead><tr><th>Actor</th><th>Action</th><th>Entity</th><th>Detail</th><th>When</th></tr></thead>
+<tbody><template x-for="a in activityList" :key="a.id"><tr><td><span class="bg bg-ac" style="font-size:9px" x-text="a.actor_type"></span> <span x-text="a.actor_name"></span></td><td x-text="a.action"></td><td x-text="(a.entity_type||'')+(a.entity_id?' #'+a.entity_id:'')"></td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:var(--t3)" x-text="a.detail"></td><td style="font-size:11px;color:var(--t4);white-space:nowrap" x-text="a.created_at?new Date(a.created_at).toLocaleString('en-GB'):''"></td></tr></template></tbody></table></div>
+</div>
+
+<!-- ═══════════ AI ACTIONS ═══════════ -->
+<div x-show="pg==='ai-actions'" class="fade-in">
+<div class="fb" style="margin-bottom:14px">
+<div class="fc" style="gap:6px"><template x-for="s in ['proposed','approved','executed','rejected','all']"><button class="bt bt-s" :style="aiActionStatus===s?'background:var(--ac);color:#fff':''" style="font-size:11px" @click="aiActionStatus=s;loadAiActions()" x-text="s"></button></template></div>
+<button class="bt bt-p" style="font-size:11px" @click="runCeoScan()" :disabled="aiRunning" x-text="aiRunning?'Running…':'Run CEO Scan'"></button>
+</div>
+<template x-for="a in aiActions||[]" :key="a.id"><div class="cd" style="padding:14px;margin-bottom:8px">
+<div class="fb">
+<div style="flex:1"><span class="bg bg-pr" style="font-size:9px;margin-right:6px" x-text="(a.source_rule||'').replace('ai_','').replace('_scan','').replace('_fallback','').toUpperCase()"></span><strong x-text="a.action_type"></strong><span class="bg" :class="a.status==='proposed'?'bg-am':a.status==='approved'?'bg-b':a.status==='executed'?'bg-gn':a.status==='rejected'?'bg-rd':'bg-mt'" style="font-size:9px;margin-left:6px" x-text="a.status"></span></div>
+<span style="font-size:10px;color:var(--t4)" x-text="a.proposed_at?new Date(a.proposed_at).toLocaleString('en-GB'):''"></span>
+</div>
+<div style="font-size:12px;color:var(--t2);margin-top:6px;line-height:1.5" x-text="a.reason"></div>
+<div style="font-size:10px;color:var(--t4);margin-top:4px" x-show="a.target_type&&a.target_id" x-text="'Target: '+a.target_type+' #'+a.target_id"></div>
+<div x-show="a.status==='proposed'" class="fc" style="gap:6px;margin-top:10px">
+<button class="bt bt-s" style="font-size:11px;background:var(--gn);color:#000" @click="approveAction(a.id)">✓ Approve</button>
+<button class="bt bt-s" style="font-size:11px;color:var(--rd)" @click="rejectAction(a.id)">✗ Reject</button>
+</div>
+</div></template>
+<div x-show="!(aiActions||[]).length" class="empty">No actions</div>
+</div>
+
+<!-- ═══════════ SETTINGS ═══════════ -->
+<div x-show="pg==='settings'" class="fade-in">
+<div class="cd"><span class="cd-t">Account</span><div style="font-size:13px;line-height:2.2;color:var(--t2)"><strong>Name:</strong> <span x-text="usr?.full_name"></span><br><strong>Login ID:</strong> <span class="mono" x-text="usr?.login_id"></span><br><strong>Email:</strong> <span x-text="usr?.email"></span><br><strong>2FA:</strong> <span style="color:var(--gn)">Active</span></div><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="bt bt-s" style="font-size:11px" @click="showRecoveryPhrase()">🔑 Show Recovery Phrase</button><button class="bt bt-s" style="font-size:11px" @click="rotateRecoveryPhrase()">🔄 Rotate Recovery Phrase</button></div><div style="font-size:10px;color:var(--t4);margin-top:8px">Use your recovery phrase to log in if you lose your 2FA device. Write it down and store it somewhere safe.</div></div>
+
+<div x-show="!settingsUnlocked" class="cd" style="text-align:center;padding:36px"><span class="cd-t">Portal Management</span><p style="font-size:12px;color:var(--t3);margin-bottom:16px">Enter PIN to manage accounts</p><input class="fi" style="width:200px;text-align:center;font-size:22px;letter-spacing:8px;margin:0 auto" type="password" maxlength="6" x-model="settingsPin" @keydown.enter="unlockSettings()" inputmode="numeric"><br><button class="bt bt-p" style="margin-top:12px" @click="unlockSettings()">Unlock</button><p x-show="settingsPinErr" style="color:var(--rd);font-size:11px;margin-top:10px">Wrong PIN</p></div>
+<div x-show="settingsUnlocked"><template x-for="[label,key,items] in [['Client Portals','clients',portalAccounts.clients],['VA Portals','talent',portalAccounts.talent],['Staff Portals','staff',staffList]]"><div class="cd"><span class="cd-t" x-text="label"></span><div class="tbl-wrap" style="margin-top:10px"><table><thead><tr><th>Name</th><th>Login ID</th><th>Status</th><th></th></tr></thead><tbody><template x-for="a in items||[]"><tr><td><strong x-text="a.full_name||a.name"></strong></td><td class="mono" style="font-size:11px;color:var(--t3)" x-text="a.login_id||'—'"></td><td><span class="bg" :class="a.portal_enabled?'bg-gn':'bg-mt'" x-text="a.portal_enabled?'Active':'Off'"></span></td><td class="fc" style="gap:4px" @click.stop><button class="bt-x" @click="togglePortal(key==='clients'?'client':key,a.id)" x-text="a.portal_enabled?'Disable':'Enable'"></button><button class="bt-x" @click="resetPortalPw(key==='clients'?'client':key,a.id,a.full_name||a.name)">Reset Password</button></td></tr></template></tbody></table></div></div></template></div>
+
+<!-- Telegram Settings -->
+<div class="cd">
+<div class="fb" style="margin-bottom:10px"><span class="cd-t" style="margin:0">📱 Telegram Alerts</span>
+<div class="fc" style="gap:6px"><button class="bt bt-s" style="font-size:11px" @click="loadTgSettings()">Refresh</button><button class="bt bt-s" style="font-size:11px" @click="tgAutoDetect()">Auto-detect Chat ID</button><button class="bt bt-p" style="font-size:11px" @click="tgTest()">Send Test</button></div></div>
+<div style="padding:10px;background:var(--s1);border-radius:8px;font-size:11px;line-height:1.9;margin-bottom:12px">
+<div><strong>Bot:</strong> <span x-text="tgSettings.bot_configured?('Connected '+tgSettings.bot_token_masked):'Not configured — add TELEGRAM_BOT_TOKEN to .env'" :style="tgSettings.bot_configured?'color:var(--gn)':'color:var(--rd)'"></span></div>
+<div><strong>Chat:</strong> <span x-text="tgSettings.chat_configured?('Connected · '+tgSettings.chat_id):'Not set — message the bot, then click Auto-detect'" :style="tgSettings.chat_configured?'color:var(--gn)':'color:var(--am)'"></span></div>
+</div>
+<div class="fg"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" :checked="tgSettings.enabled" @change="tgSettings.enabled=$event.target.checked;saveTgSettings()"> <strong style="font-size:12px">Telegram alerts enabled</strong></label></div>
+<div style="font-size:11px;color:var(--t3);margin-bottom:10px">Pick which alert categories push to Telegram. Disabled categories still show in the 🔔 notification center.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" x-show="tgSettings.enabled">
+<template x-for="[key,label,desc] in [['sla_breach','🚨 SLA breach','Critical ticket overruns'],['churn','📉 Client churn HIGH','Paying client about to leave'],['burnout','🔥 VA/Staff burnout HIGH','Working over capacity'],['new_ticket','🎫 New ticket','Every new support ticket'],['overdue_task','⏰ Overdue tasks','Task past its due date'],['at_risk_client','⚠️ Client at risk','Multiple risk factors detected'],['over_capacity','📊 VA over capacity','>100% weekly load'],['ceo_scan','🤖 AI CEO Scan','Daily 4x AI strategic scan']]" :key="key">
+<label style="display:flex;align-items:flex-start;gap:8px;padding:10px;background:var(--s1);border:1px solid var(--b);border-radius:8px;cursor:pointer"><input type="checkbox" :checked="tgSettings.categories[key]" @change="tgSettings.categories[key]=$event.target.checked;saveTgSettings()" style="margin-top:2px"><div><div style="font-size:12px;font-weight:500" x-text="label"></div><div style="font-size:10px;color:var(--t4);margin-top:2px" x-text="desc"></div></div></label>
+</template>
+</div>
+<div x-show="tgTestMsg" style="margin-top:10px;padding:10px;border-radius:8px;font-size:11px" :style="tgTestOk?'background:rgba(48,209,88,.1);color:var(--gn)':'background:rgba(255,69,58,.1);color:var(--rd)'" x-text="tgTestMsg"></div>
+</div>
+</div>
+
+</div></div>
+
+<!-- EDIT MODAL -->
+<template x-if="editM"><div class="mo" @click.self="editM=null"><div class="mo-c"><h3 x-text="'Edit '+editM.type"></h3><template x-for="[k,v] in Object.entries(editM.data).filter(([k])=>!['id','ref_code','created_at','updated_at','contacts','portal_password_hash','hashed_password','totp_secret','replies','risk_factors','avatar_initials','assignees','comments','collaborators','comment_count','completion_rate','on_time_rate','collab_tasks','total_tasks','completed','overdue','utilization','tickets_assigned','tickets_resolved','assigned_hours','_skills','_addId','_showReply','_comments','_newComment','profile_photo'].includes(k))"><div class="fg"><label class="fl" x-text="k.replace(/_/g,' ')"></label><template x-if="typeof v==='boolean'"><select class="fi" x-model="editM.data[k]"><option :value="true">Yes</option><option :value="false">No</option></select></template><template x-if="typeof v==='number'"><input type="number" class="fi" x-model.number="editM.data[k]"></template><template x-if="typeof v==='string'&&v.length>100"><textarea class="fi" x-model="editM.data[k]"></textarea></template><template x-if="typeof v==='string'&&v.length<=100"><input class="fi" x-model="editM.data[k]"></template><template x-if="v===null"><input class="fi" x-model="editM.data[k]"></template></div></template><div class="fb" style="margin-top:20px"><button class="bt bt-s" @click="editM=null">Cancel</button><button class="bt bt-p" @click="saveEdit()">Save</button></div></div></div></template>
+
+<script>
+// Timezone fix: backend returns naive UTC ISO strings. Wrap Date so they're interpreted as UTC.
+(function(){
+  const _OrigDate = Date;
+  window.Date = function(...args){
+    if (args.length === 1 && typeof args[0] === 'string' &&
+        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$/.test(args[0])) {
+      return new _OrigDate(args[0] + 'Z');
+    }
+    return args.length === 0 ? new _OrigDate() : new _OrigDate(...args);
+  };
+  window.Date.now = _OrigDate.now;
+  window.Date.parse = _OrigDate.parse;
+  window.Date.UTC = _OrigDate.UTC;
+  window.Date.prototype = _OrigDate.prototype;
+})();
+function app(){return{
+pg:'dashboard',usr:null,clock:'',modal:null,form:{},sbOpen:false,talentView:'card',clientView:'card',staffView:'card',
+D:{kpis:{},alerts:[],activity:[],task_status:{}},
+clients:[],talent:[],tasks:[],tickets:[],sops:[],leads:[],invoices:[],expenses:[],fin:{},
+teamsList:[],lboard:[],staffList:[],portalAccounts:{},recentNotes:[],
+teamStatusFilter:'active',teamSearch:'',teamTagFilter:'',teamSort:'recent',teamStatsOpen:{},teamStatsData:{},
+settingsUnlocked:false,settingsPin:'',settingsPinErr:false,
+tgSettings:{enabled:true,categories:{},bot_configured:false,chat_configured:false,bot_token_masked:'',chat_id:''},tgTestMsg:'',tgTestOk:false,
+financeFileModal:null,financeFiles:[],financeLibFiles:[],financeFileSearch:'',
+taskF:'all',editM:null,undoAvail:false,undoId:null,
+// Messaging
+msgTab:'dm',msgThreads:[],activeThread:null,activeMessages:[],msgInput:'',msgContacts:{},showNewMsg:false,newMsgTo:'',newMsgText:'',unreadCount:0,pendingMsgAttach:null,pendingGCAttach:null,showMsgAttachPicker:false,msgAttachTarget:'',msgAttachSearch:'',msgAttachFiles:[],
+// Notification center
+showNotifs:false,notifList:[],notifUnread:0,
+// AI C-Suite widget
+aiSummary:{counts:{},top_proposals:[],latest_brief:null,recent_scans:[]},aiStatus:{deepseek_configured:false},aiActions:[],aiActionStatus:'proposed',aiRunning:false,
+// Telegram settings
+tgSettings:{enabled:true,categories:{},bot_configured:false,chat_configured:false,bot_token_masked:'',chat_id:''},
+tgCategoryList:[
+  {key:'sla_breach',label:'SLA breaches'},
+  {key:'churn',label:'Churn risk HIGH'},
+  {key:'burnout',label:'Burnout HIGH'},
+  {key:'new_ticket',label:'New tickets'},
+  {key:'overdue_task',label:'Overdue tasks'},
+  {key:'at_risk_client',label:'At-risk clients'},
+  {key:'over_capacity',label:'Over capacity'},
+  {key:'ceo_scan',label:'Daily CEO briefs'},
+],
+// AI
+aiTab:'chat',aiEx:'ceo',aiMsgs:[],aiIn:'',aiL:false,savedConvs:[],
+// Autopilot
+apResult:null,apLog:[],apL:false,
+// Simulator
+simScenario:'moderate',simMonths:12,simResult:null,simL:false,
+// Generator
+genDocType:'',genDocCtx:'',genDocResult:'',genDocL:false,
+// SOP
+sopMode:null,sopGT:'',sopGD:'',sopGR:'',sopGL:false,
+// V5 — New features
+timeLogs:[],tlFilterType:'',
+commPosts:[],commCh:'all',commText:'',commPostCh:'general',
+portalUpdates:[],
+briefingsList:[],
+filesList:[],fileB64:'',filesFilter:'all',filesSearch:'',previewF:null,previewData:null,previewKind:'',previewMime:'',previewText:'',
+activityList:[],actFilter:'',
+clientContacts:[],coForm:{},clientDetail:null,
+groupChats:[],activeGroup:null,groupMsgs:[],gcInput:'',
+
+// Dashboard AI
+csuiteItems:[],csuiteLoading:false,
+helperItems:[],helperLoading:false,
+titles:{dashboard:'Dashboard',clients:'Clients',talent:'Talent',tasks:'Tasks',tickets:'Tickets',sops:'SOPs',leads:'Leads',staff:'Staff',teams:'Teams',leaderboard:'Performance',finance:'Finance',inbox:'Messages',ai:'AI C-Suite',simulator:'Simulator',generator:'Document Generator',settings:'Settings',timelogs:'Time Logs',groupchats:'Group Chats',community:'Community',updates:'Portal Updates',briefings:'AI Briefings',files:'Files',activity:'Activity Log'},
+get filteredTasks(){return this.taskF==='all'?this.tasks:this.tasks.filter(t=>t.status===this.taskF)},
+editItem(type,item){const map={client:'clients',talent:'talent',task:'tasks',ticket:'tickets',lead:'leads',invoice:'finance/invoices',expense:'finance/expenses',sop:'sops',staff:'staff'};this.editM={type,endpoint:map[type]||type,data:{...item}}},
+async saveEdit(){try{await this.api('/api/'+this.editM.endpoint+'/'+this.editM.data.id,{method:'PUT',body:JSON.stringify(this.editM.data)});this.editM=null;this.load()}catch(e){alert(e.message)}},
+async doUndo(){if(!this.undoId)return;try{await this.api('/api/undo/'+this.undoId,{method:'POST'});this.undoAvail=false;this.load()}catch(e){alert(e.message)}},
+async init(){this.usr=JSON.parse(localStorage.getItem('osv_user')||'null');if(!this.usr){try{this.usr=await this.api('/api/auth/me')}catch(e){location.href='/cmd/login';return}}setInterval(()=>{this.clock=new Date().toLocaleTimeString('en-GB')},1000);setInterval(()=>this.pollUnread(),15000);this.pollUnread();setInterval(()=>this.pollNotifCount(),30000);this.pollNotifCount();const p=location.pathname.replace('/cmd/','');if(p&&p!=='login')this.pg=p;this.load()},
+async pollNotifCount(){try{const r=await this.api('/api/notifications/unread');this.notifUnread=r.count||0}catch(e){}},
+async loadNotifs(){try{this.notifList=await this.api('/api/notifications?limit=50')}catch(e){this.notifList=[]}},
+async markRead(id){try{await this.api('/api/notifications/'+id+'/read',{method:'POST'});const n=this.notifList.find(x=>x.id===id);if(n)n.read=true;this.pollNotifCount()}catch(e){}},
+async markAllRead(){try{await this.api('/api/notifications/read-all',{method:'POST'});this.notifList.forEach(n=>n.read=true);this.notifUnread=0}catch(e){}},
+async dismissNotif(id){try{await this.api('/api/notifications/'+id,{method:'DELETE'});this.notifList=this.notifList.filter(n=>n.id!==id);this.pollNotifCount()}catch(e){}},
+async clearReadNotifs(){if(!confirm('Clear all read notifications?'))return;try{await this.api('/api/notifications/clear-read',{method:'DELETE'});this.notifList=this.notifList.filter(n=>!n.read)}catch(e){alert(e.message)}},
+async clearAllNotifs(){if(!confirm('Clear ALL notifications? This cannot be undone.'))return;try{await this.api('/api/notifications/clear-all',{method:'DELETE'});this.notifList=[];this.notifUnread=0}catch(e){alert(e.message)}},
+async pollUnread(){try{const ts=await this.api('/api/messages/threads');this.unreadCount=ts.reduce((s,t)=>s+t.unread,0)}catch(e){}},
+go(p){this.pg=p;this.sbOpen=false;history.pushState(null,null,'/cmd/'+p);this.load()},
+async load(){this.form={};this.editM=null;try{const p=this.pg;
+  if(p==='dashboard'){this.D=await this.api('/api/dashboard');this.loadHelper();this.loadAiSummary();try{this.recentNotes=await this.api('/api/tasks/comments/recent')}catch(e){this.recentNotes=[]}}
+  if(p==='ai-actions'){this.loadAiActions()}
+  if(p==='settings'){[this.usr,this.portalAccounts,this.staffList]=await Promise.all([this.api('/api/auth/me'),this.api('/api/portal/accounts'),this.api('/api/staff')]);this.loadTgSettings()}
+  if(p==='clients')this.clients=await this.api('/api/clients');
+  if(p==='talent')this.talent=await this.api('/api/talent');
+  if(p==='tasks'){[this.tasks,this.clients,this.talent,this.sops,this.filesList]=await Promise.all([this.api('/api/tasks'),this.api('/api/clients'),this.api('/api/talent'),this.api('/api/sops'),this.api('/api/files')])}
+  if(p==='tickets'){[this.tickets,this.clients,this.talent,this.sops,this.filesList]=await Promise.all([this.api('/api/tickets'),this.api('/api/clients'),this.api('/api/talent'),this.api('/api/sops'),this.api('/api/files')])}
+  if(p==='sops'){[this.sops,this.tasks]=await Promise.all([this.api('/api/sops'),this.api('/api/tasks')])}
+  if(p==='leads')this.leads=await this.api('/api/leads');
+  if(p==='staff')this.staffList=await this.api('/api/staff');
+  if(p==='teams'){[this.talent,this.clients]=await Promise.all([this.api('/api/talent'),this.api('/api/clients')]);await this.loadTeams()}
+  if(p==='leaderboard')this.lboard=await this.api('/api/leaderboard');
+  if(p==='finance'){[this.fin,this.invoices,this.expenses,this.clients]=await Promise.all([this.api('/api/finance/summary'),this.api('/api/finance/invoices'),this.api('/api/finance/expenses'),this.api('/api/clients')])}
+  if(p==='inbox'){[this.msgThreads,this.msgContacts]=await Promise.all([this.api('/api/messages/threads'),this.api('/api/messages/contacts')]);try{[this.talent,this.staffList]=await Promise.all([this.api('/api/talent'),this.api('/api/staff')])}catch(e){}}
+
+  if(p==='timelogs'){this.timeLogs=await this.api('/api/timelogs');try{[this.talent,this.staffList]=await Promise.all([this.api('/api/talent'),this.api('/api/staff')])}catch(e){}}
+  if(p==='community')this.loadCommunity();
+  if(p==='updates')this.portalUpdates=await this.api('/api/portal-updates');
+  if(p==='briefings')this.briefingsList=await this.api('/api/briefings');
+  if(p==='files'){[this.filesList,this.clients,this.talent,this.staffList]=await Promise.all([this.api('/api/files'),this.api('/api/clients'),this.api('/api/talent'),this.api('/api/staff')])}
+  if(p==='activity'){this.activityList=await this.api('/api/activity')}
+  if(p==='groupchats'){await this.loadGroupChats();try{[this.talent,this.staffList]=await Promise.all([this.api('/api/talent'),this.api('/api/staff')])}catch(e){}}
+}catch(e){console.error(e)}},
+// Messaging
+async openMsgThread(id){try{const r=await this.api('/api/messages/threads/'+id);this.activeThread={id};this.activeMessages=r.messages;this.$nextTick(()=>{const el=document.getElementById('msgScroll');if(el)el.scrollTop=el.scrollHeight})}catch(e){alert(e.message)}},
+async sendMsg(){if((!this.msgInput.trim()&&!this.pendingMsgAttach)||!this.activeThread)return;try{await this.api('/api/messages/threads/'+this.activeThread.id+'/send',{method:'POST',body:JSON.stringify({content:this.msgInput,attached_file_id:this.pendingMsgAttach?.id||null})});this.msgInput='';this.pendingMsgAttach=null;await this.openMsgThread(this.activeThread.id)}catch(e){alert(e.message)}},
+async sendNewMsg(){if(!this.newMsgTo||(!this.newMsgText.trim()&&!this.pendingMsgAttach))return;const[type,id]=this.newMsgTo.split(':');try{await this.api('/api/messages/threads',{method:'POST',body:JSON.stringify({recipient_type:type,recipient_id:parseInt(id),message:this.newMsgText,attached_file_id:this.pendingMsgAttach?.id||null})});this.showNewMsg=false;this.newMsgTo='';this.newMsgText='';this.pendingMsgAttach=null;this.msgThreads=await this.api('/api/messages/threads')}catch(e){alert(e.message)}},
+openMsgAttachPicker(){this.msgAttachTarget='dm';this.msgAttachSearch='';this.showMsgAttachPicker=true;this.loadMsgAttachFiles()},
+openGCAttachPicker(){this.msgAttachTarget='gc';this.msgAttachSearch='';this.showMsgAttachPicker=true;this.loadMsgAttachFiles()},
+async loadMsgAttachFiles(){try{const q=this.msgAttachSearch?'?search='+encodeURIComponent(this.msgAttachSearch)+'&is_library=true':'?is_library=true';this.msgAttachFiles=await this.api('/api/files'+q)}catch(e){this.msgAttachFiles=[]}},
+pickAttach(f){if(this.msgAttachTarget==='gc')this.pendingGCAttach=f;else this.pendingMsgAttach=f;this.showMsgAttachPicker=false},
+async previewChatFile(att){const f={id:att.id,filename:att.filename,title:att.title,file_type:att.file_type,file_size_bytes:att.file_size_bytes,uploaded_by_name:null,download_count:0};this.previewF=f;this.previewData=null;this.previewKind='';this.previewMime='';this.previewText='';const ext=(att.file_type||'').toLowerCase();const imgExt=['jpg','jpeg','png','gif','webp','svg','bmp'];const txtExt=['txt','md','csv','log','json','xml','yaml','yml','html','css','js','py'];if(imgExt.includes(ext)){this.previewKind='image';this.previewMime='image/'+(ext==='jpg'?'jpeg':ext==='svg'?'svg+xml':ext)}else if(ext==='pdf'){this.previewKind='pdf'}else if(txtExt.includes(ext)){this.previewKind='text'}else{this.previewKind='other'}try{const r=await this.api('/api/files/'+att.id+'/download');this.previewData=r.file_data;if(this.previewKind==='text'){try{this.previewText=atob(r.file_data)}catch(e){this.previewText='(Unable to decode)'}}}catch(e){alert(e.message);this.previewF=null}},
+async editAdminMsg(m){const nc=prompt('Edit message:',m.content);if(nc===null||nc===m.content)return;try{await this.api('/api/messages/'+m.id,{method:'PUT',body:JSON.stringify({content:nc})});m.content=nc;m.edited=true}catch(e){alert(e.message)}},
+async editGroupMsg(m){const nc=prompt('Edit message:',m.content);if(nc===null||nc===m.content)return;try{await this.api('/api/group-chats/'+this.activeGroup.id+'/messages/'+m.id,{method:'PUT',body:JSON.stringify({content:nc})});m.content=nc;m.edited=true}catch(e){alert(e.message)}},
+async delGroupMsg(id){if(!confirm('Delete?'))return;try{await this.api('/api/group-chats/'+this.activeGroup.id+'/messages/'+id,{method:'DELETE'});this.openGroup(this.activeGroup)}catch(e){alert(e.message)}},
+async renameGroup(g){const newName=prompt('New name:',g.name);if(!newName||newName===g.name)return;try{await this.api('/api/group-chats/'+g.id,{method:'PUT',body:JSON.stringify({name:newName})});g.name=newName;this.groupChats=await this.api('/api/group-chats')}catch(e){alert(e.message)}},
+// AI
+async sendAI(){if(!this.aiIn.trim()||this.aiL)return;const m=this.aiIn.trim();const ts=new Date().toLocaleString('en-GB');this.aiMsgs.push({r:'u',t:m,ts});this.aiIn='';this.aiL=true;this.$nextTick(()=>{document.getElementById('aiM').scrollTop=99999});try{const r=await this.api('/api/ai/chat',{method:'POST',body:JSON.stringify({message:m,executive:this.aiEx})});this.aiMsgs.push({r:'b',t:r.response,ts:new Date().toLocaleString('en-GB')})}catch(e){this.aiMsgs.push({r:'b',t:'Error: '+e.message,ts:new Date().toLocaleString('en-GB')})}this.aiL=false;this.$nextTick(()=>{document.getElementById('aiM').scrollTop=99999})},
+async saveConv(){if(!this.aiMsgs.length)return;const title=prompt('Name this conversation:')||('Chat '+new Date().toLocaleDateString('en-GB'));try{await this.api('/api/ai/conversation/save',{method:'POST',body:JSON.stringify({executive:this.aiEx,messages:this.aiMsgs,title})});alert('Saved')}catch(e){alert(e.message)}},
+async loadConvs(){try{this.savedConvs=await this.api('/api/ai/conversations')}catch(e){this.savedConvs=[]}},
+async loadConv(id){try{const c=await this.api('/api/ai/conversations/'+id);this.aiEx=c.executive||'ceo';this.aiMsgs=c.messages||[];this.aiTab='chat'}catch(e){alert(e.message)}},
+async delConv(id){if(!confirm('Delete this conversation?'))return;try{await this.api('/api/ai/conversations/'+id,{method:'DELETE'});this.savedConvs=this.savedConvs.filter(c=>c.id!==id)}catch(e){alert(e.message)}},
+// Autopilot
+async runAutopilot(){this.apL=true;try{this.apResult=await this.api('/api/autopilot/run',{method:'POST'});this.apLog=await this.api('/api/autopilot/log')}catch(e){alert(e.message)}this.apL=false},
+// Simulator
+async runSim(){this.simL=true;try{this.simResult=await this.api('/api/simulation/run',{method:'POST',body:JSON.stringify({scenario:this.simScenario,months:this.simMonths})})}catch(e){alert(e.message)}this.simL=false},
+// Doc Generator
+async generateDoc(){this.genDocL=true;this.genDocResult='';try{const r=await this.api('/api/generate/'+this.genDocType,{method:'POST',body:JSON.stringify({context:this.genDocCtx})});this.genDocResult=r.content}catch(e){this.genDocResult='Error: '+e.message}this.genDocL=false},
+// SOP
+async genSOP(){this.sopGL=true;try{const r=await this.api('/api/sops/generate?title='+encodeURIComponent(this.sopGT)+'&description='+encodeURIComponent(this.sopGD),{method:'POST'});this.sopGR=r.content}catch(e){this.sopGR='Error: '+e.message}this.sopGL=false},
+async saveSopFromGen(){if(!this.sopGR)return;try{await this.api('/api/sops',{method:'POST',body:JSON.stringify({title:this.sopGT,category:'ai-generated',content:this.sopGR})});this.sopMode=null;this.load()}catch(e){alert(e.message)}},
+// Teams
+async createTeam(n){if(!n)return;try{await this.api('/api/teams',{method:'POST',body:JSON.stringify({name:n})});this.teamsList=await this.api('/api/teams')}catch(e){alert(e.message)}},
+async addMember(tid,id){if(!id)return;try{await this.api('/api/teams/'+tid+'/members',{method:'POST',body:JSON.stringify({talent_id:id})});await this.loadTeams()}catch(e){alert(e.message)}},
+async rmMember(tid,mid){try{await this.api('/api/teams/'+tid+'/members/'+mid,{method:'DELETE'});await this.loadTeams()}catch(e){alert(e.message)}},
+async delTeam(tid){if(!confirm('Delete this team permanently? Cannot be undone. Use Archive instead if you want to keep it.'))return;try{await this.api('/api/teams/'+tid,{method:'DELETE'});await this.loadTeams()}catch(e){alert(e.message)}},
+// Portal mgmt
+unlockSettings(){if(this.settingsPin==='235164'){this.settingsUnlocked=true;this.settingsPinErr=false}else{this.settingsPinErr=true;this.settingsPin=''}},
+async togglePortal(type,id){try{await this.api('/api/portal/accounts/toggle',{method:'POST',body:JSON.stringify({type,id})});this.portalAccounts=await this.api('/api/portal/accounts');this.staffList=await this.api('/api/staff')}catch(e){alert(e.message)}},
+async resetPortalPw(type,id,name){const choice=confirm('Reset password for '+name+'?\n\nOK = generate a secure random password\nCancel = enter your own');let pw='';if(!choice){pw=prompt('New password for '+name+' (min 6 chars):');if(!pw||pw.length<6){if(pw)alert('Min 6 chars');return}}try{const r=await this.api('/api/portal/accounts/reset-password',{method:'POST',body:JSON.stringify({type,id,password:pw})});const newPw=r.password||pw;const loginId=r.login_id||'(unchanged)';prompt('Password updated for '+name+'.\n\nLogin ID: '+loginId+'\n\nNew password (copy now):',newPw)}catch(e){alert(e.message)}},
+async viewPortalPw(type,id,name){},
+async showRecoveryPhrase(){try{const r=await this.api('/api/auth/recovery-phrase');prompt('Your recovery phrase (save it somewhere safe — use it to recover your account if you lose your 2FA device):',r.recovery_phrase)}catch(e){alert(e.message)}},
+async rotateRecoveryPhrase(){if(!confirm('Generate a NEW recovery phrase? The old one will no longer work.'))return;try{const r=await this.api('/api/auth/recovery-phrase/rotate',{method:'POST'});prompt('New recovery phrase (save it somewhere safe):',r.recovery_phrase)}catch(e){alert(e.message)}},
+async setLoginId(type,id,name){const lid=prompt('Set login ID for '+name+':');if(!lid||lid.length<3){if(lid)alert('Min 3 chars');return}try{await this.api('/api/portal/accounts/set-login-id',{method:'POST',body:JSON.stringify({type,id,login_id:lid})});alert('Login ID set: '+lid);this.portalAccounts=await this.api('/api/portal/accounts');this.staffList=await this.api('/api/staff')}catch(e){alert(e.message)}},
+// CRUD
+async sub(ep){try{await this.api('/api/'+ep,{method:'POST',body:JSON.stringify(this.form)});this.modal=null;this.load()}catch(e){alert(e.message)}},
+async subFin(t){try{const isEdit=this.form.id;const url='/api/finance/'+t+(isEdit?'/'+this.form.id:'');await this.api(url,{method:isEdit?'PUT':'POST',body:JSON.stringify(this.form)});this.modal=null;this.load()}catch(e){alert(e.message)}},
+editFinItem(type,item){this.form={...item};this.modal=type},
+async del(ep,id){if(!confirm('Remove?'))return;try{await this.api('/api/'+ep+'/'+id,{method:'DELETE'});this.load()}catch(e){alert(e.message)}},
+logout(){fetch('/api/auth/logout',{method:'POST',credentials:'same-origin'});localStorage.clear();location.href='/cmd/login'},
+async api(u,o={}){const h={'Content-Type':'application/json'};const t=localStorage.getItem('osv_token');if(t)h.Authorization='Bearer '+t;let r;try{r=await fetch(u,{...o,headers:h,credentials:'same-origin'})}catch(e){throw new Error('Network error')}if(r.status===401){location.href='/cmd/login';throw new Error('Auth')}if(r.status===204)return null;let d;try{d=await r.json()}catch(e){throw new Error('Error '+r.status)}if(!r.ok){let msg='Error '+r.status;if(typeof d.detail==='string'){msg=d.detail}else if(Array.isArray(d.detail)){msg=d.detail.map(x=>{const field=Array.isArray(x.loc)?x.loc.slice(1).join('.'):'';return (field?field+': ':'')+(x.msg||'invalid')}).join('; ')}else if(d.detail&&typeof d.detail==='object'){msg=JSON.stringify(d.detail)}throw new Error(msg)}return d},
+fm(n){return Number(n||0).toLocaleString('en-GB',{maximumFractionDigits:0})},
+fmtSize(b){if(!b)return '0B';const u=['B','KB','MB','GB'];let i=0,n=b;while(n>=1024&&i<3){n/=1024;i++}return n.toFixed(i?1:0)+u[i]},
+tName(id){if(!id)return'—';const t=this.talent.find(x=>x.id===id);return t?t.full_name:'—'},
+cName(id){if(!id)return'—';const c=this.clients.find(x=>x.id===id);return c?c.name:'—'},
+md(t){return(t||'').replace(/```([\s\S]*?)```/g,'<pre style="background:rgba(255,255,255,.04);padding:12px;border-radius:8px;overflow-x:auto;font-size:11px;margin:8px 0;font-family:JetBrains Mono,monospace">$1</pre>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')},
+// V5 — Time Logs
+get filteredTimeLogs(){return this.tlFilterType?this.timeLogs.filter(l=>l.user_type===this.tlFilterType):this.timeLogs},
+tlName(type,id){if(type==='talent'){const t=this.talent.find(x=>x.id===id);return t?t.full_name:'#'+id}const s=this.staffList.find(x=>x.id===id);return s?s.full_name:'#'+id},
+async subTimelog(){try{await this.api('/api/timelogs',{method:'POST',body:JSON.stringify(this.form)});this.modal=null;this.load()}catch(e){alert(e.message)}},
+// Community
+async loadCommunity(){try{const url=this.commCh==='all'?'/api/community':'/api/community?channel='+this.commCh;this.commPosts=await this.api(url);for(const p of this.commPosts){p._comments=[];p._newComment='';this.loadPostComments(p)}}catch(e){this.commPosts=[]}},
+async postCommunity(){if(!this.commText.trim())return;try{await this.api('/api/community',{method:'POST',body:JSON.stringify({content:this.commText,channel:this.commPostCh,author_type:'admin',author_name:this.usr?.username||'Admin'})});this.commText='';this.loadCommunity()}catch(e){alert(e.message)}},
+async pinPost(id){try{await this.api('/api/community/'+id+'/pin',{method:'PUT'});this.loadCommunity()}catch(e){alert(e.message)}},
+async delPost(id){if(!confirm('Delete?'))return;try{await this.api('/api/community/'+id,{method:'DELETE'});this.loadCommunity()}catch(e){alert(e.message)}},
+// Portal Updates
+async subUpdate(){try{await this.api('/api/portal-updates',{method:'POST',body:JSON.stringify(this.form)});this.modal=null;this.load()}catch(e){alert(e.message)}},
+async delUpdate(id){if(!confirm('Delete?'))return;try{await this.api('/api/portal-updates/'+id,{method:'DELETE'});this.load()}catch(e){alert(e.message)}},
+// Briefings
+async subBriefing(){try{await this.api('/api/briefings',{method:'POST',body:JSON.stringify(this.form)});this.modal=null;this.load()}catch(e){alert(e.message)}},
+async delBriefing(id){if(!confirm('Delete?'))return;try{await this.api('/api/briefings/'+id,{method:'DELETE'});this.load()}catch(e){alert(e.message)}},
+// Files
+handleFileUpload(e){const f=e.target.files[0];if(!f)return;this.form.filename=f.name;if(!this.form.title)this.form.title=f.name;this.form.file_type=f.name.split('.').pop().toLowerCase();const r=new FileReader();r.onload=()=>{this.fileB64=r.result.split(',')[1]};r.readAsDataURL(f)},
+async subFile(){if(!this.fileB64){alert('Pick a file first');return}try{const tags=(this.form._tagsStr||'').split(',').map(x=>x.trim()).filter(Boolean);const payload={filename:this.form.filename||'untitled',title:this.form.title||this.form.filename,file_type:this.form.file_type||'other',file_data:this.fileB64,description:this.form.description||null,tags,is_library:!!this.form.is_library,visible_to_all_talent:!!this.form.visible_to_all_talent,visible_to_all_staff:!!this.form.visible_to_all_staff,visible_to_talent_ids:Object.entries(this.form._selTalent||{}).filter(([k,v])=>v).map(([k])=>parseInt(k)),visible_to_staff_ids:Object.entries(this.form._selStaff||{}).filter(([k,v])=>v).map(([k])=>parseInt(k)),visible_to_client_ids:Object.entries(this.form._selClient||{}).filter(([k,v])=>v).map(([k])=>parseInt(k))};await this.api('/api/files',{method:'POST',body:JSON.stringify(payload)});this.modal=null;this.fileB64='';this.loadFiles()}catch(e){alert(e.message)}},
+async loadFiles(){try{const q=this.filesSearch?'?search='+encodeURIComponent(this.filesSearch):'';this.filesList=await this.api('/api/files'+q)}catch(e){this.filesList=[]}},
+async delFile(id){if(!confirm('Delete?'))return;try{await this.api('/api/files/'+id,{method:'DELETE'});this.loadFiles()}catch(e){alert(e.message)}},
+async downloadAdminFile(id,name){try{const r=await this.api('/api/files/'+id+'/download');const a=document.createElement('a');a.href='data:application/octet-stream;base64,'+r.file_data;a.download=name||r.filename;a.click()}catch(e){alert(e.message)}},
+async previewFile(f){this.previewF=f;this.previewData=null;this.previewKind='';this.previewMime='';this.previewText='';const ext=(f.file_type||'').toLowerCase();const imgExt=['jpg','jpeg','png','gif','webp','svg','bmp'];const txtExt=['txt','md','csv','log','json','xml','yaml','yml','html','css','js','py'];if(imgExt.includes(ext)){this.previewKind='image';this.previewMime='image/'+(ext==='jpg'?'jpeg':ext==='svg'?'svg+xml':ext)}else if(ext==='pdf'){this.previewKind='pdf'}else if(txtExt.includes(ext)){this.previewKind='text'}else{this.previewKind='other'}try{const r=await this.api('/api/files/'+f.id+'/download');this.previewData=r.file_data;if(this.previewKind==='text'){try{this.previewText=atob(r.file_data)}catch(e){this.previewText='(Unable to decode text)'}}}catch(e){alert(e.message);this.previewF=null}},
+fmtSize(b){if(!b)return'—';if(b<1024)return b+' B';if(b<1048576)return(b/1024).toFixed(1)+' KB';if(b<1073741824)return(b/1048576).toFixed(1)+' MB';return(b/1073741824).toFixed(1)+' GB'},
+editFilePerms(f){alert('Edit permissions: coming soon. For now, delete and re-upload.')},
+// Client Contacts
+async viewContacts(c){this.clientDetail=c;try{this.clientContacts=await this.api('/api/clients/'+c.id+'/contacts')}catch(e){this.clientContacts=[]}this.modal='contacts'},
+async addContact(){try{await this.api('/api/clients/'+this.clientDetail.id+'/contacts',{method:'POST',body:JSON.stringify(this.coForm)});this.coForm={};this.clientContacts=await this.api('/api/clients/'+this.clientDetail.id+'/contacts')}catch(e){alert(e.message)}},
+async delContact(id){if(!confirm('Remove?'))return;try{await this.api('/api/clients/'+this.clientDetail.id+'/contacts/'+id,{method:'DELETE'});this.clientContacts=await this.api('/api/clients/'+this.clientDetail.id+'/contacts')}catch(e){alert(e.message)}},
+// Group Chats
+async loadGroupChats(){try{this.groupChats=await this.api('/api/group-chats')}catch(e){this.groupChats=[]}},
+async openGroup(g){this.activeGroup=g;try{this.groupMsgs=await this.api('/api/group-chats/'+g.id+'/messages');this.$nextTick(()=>{const el=document.getElementById('gcScroll');if(el)el.scrollTop=el.scrollHeight})}catch(e){this.groupMsgs=[]}},
+async sendGroupMsg(){if((!this.gcInput.trim()&&!this.pendingGCAttach)||!this.activeGroup)return;try{await this.api('/api/group-chats/'+this.activeGroup.id+'/send',{method:'POST',body:JSON.stringify({content:this.gcInput,attached_file_id:this.pendingGCAttach?.id||null})});this.gcInput='';this.pendingGCAttach=null;await this.openGroup(this.activeGroup)}catch(e){alert(e.message)}},
+async createGroup(){try{const r=await this.api('/api/group-chats',{method:'POST',body:JSON.stringify({name:this.form.name,members:this.form.members||[]})});this.modal=null;await this.loadGroupChats()}catch(e){alert(e.message)}},
+// Community comments
+async loadPostComments(p){try{p._comments=await this.api('/api/community/'+p.id+'/comments')}catch(e){p._comments=[]}},
+async postComment(p){const txt=(p._newComment||'').trim();if(!txt)return;try{await this.api('/api/community/'+p.id+'/comments',{method:'POST',body:JSON.stringify({content:txt})});p._newComment='';await this.loadPostComments(p)}catch(e){alert(e.message)}},
+// Dashboard AI — C-Suite
+async loadCSuite(){this.csuiteLoading=true;try{this.csuiteItems=await this.api('/api/ai/dashboard-csuite')}catch(e){this.csuiteItems=[{icon:'⚠️',title:'AI Offline',body:e.message,priority:'medium',type:'warning',exec:'system'}]}this.csuiteLoading=false},
+// Dashboard AI — Helper (real-world intelligence)
+async loadHelper(){this.helperLoading=true;try{this.helperItems=await this.api('/api/ai/dashboard-helper')}catch(e){this.helperItems=[{icon:'⚠️',title:'Intelligence Unavailable',body:e.message,category:'risk',impact:'medium',action:'Check API key'}]}this.helperLoading=false},
+async loadAiSummary(){try{this.aiSummary=await this.api('/api/automation/ai-summary');try{this.aiStatus=await this.api('/api/ai/scan-status')}catch(e){}}catch(e){this.aiSummary={counts:{},top_proposals:[],latest_brief:null}}},
+async loadAiActions(){try{const q=this.aiActionStatus==='all'?'':'?status='+this.aiActionStatus;this.aiActions=await this.api('/api/automation/actions'+q)}catch(e){this.aiActions=[]}},
+async runCeoScan(){this.aiRunning=true;try{await this.api('/api/ai/ceo/scan',{method:'POST'});await this.loadAiSummary();if(this.pg==='ai-actions')await this.loadAiActions();alert('CEO scan complete. Check AI Actions tab for proposals.')}catch(e){alert(e.message)}this.aiRunning=false},
+async approveAction(id){try{await this.api('/api/automation/actions/'+id+'/approve',{method:'POST'});await this.loadAiSummary();if(this.pg==='ai-actions')await this.loadAiActions()}catch(e){alert(e.message)}},
+async rejectAction(id){try{await this.api('/api/automation/actions/'+id+'/reject',{method:'POST'});await this.loadAiSummary();if(this.pg==='ai-actions')await this.loadAiActions()}catch(e){alert(e.message)}},
+async loadTgSettings(){try{this.tgSettings=await this.api('/api/telegram/settings')}catch(e){}},
+async saveTgSettings(){try{await this.api('/api/telegram/settings',{method:'PUT',body:JSON.stringify({enabled:this.tgSettings.enabled,categories:this.tgSettings.categories})})}catch(e){alert(e.message)}},
+toggleTgCategory(key){if(!this.tgSettings.categories)this.tgSettings.categories={};this.tgSettings.categories[key]=!this.tgSettings.categories[key];this.saveTgSettings()},
+async tgAutoDetect(){try{const r=await this.api('/api/telegram/setup');alert('Chat ID set to: '+r.chat_id+'\n\nAdd TELEGRAM_CHAT_ID='+r.chat_id+' to your .env to persist.');await this.loadTgSettings()}catch(e){alert(e.message)}},
+async tgTest(){try{await this.api('/api/telegram/test',{method:'POST'});alert('Test sent! Check your Telegram.')}catch(e){alert('Failed: '+e.message)}},
+// Finance attachments
+async manageFinanceFiles(type,id){this.financeFileModal={type,id};this.financeFileSearch='';this.financeLibFiles=[];await this.loadFinanceAttachedFiles();await this.loadFinanceLibraryFiles()},
+async loadFinanceAttachedFiles(){if(!this.financeFileModal)return;try{this.financeFiles=await this.api('/api/finance/'+this.financeFileModal.type+'s/'+this.financeFileModal.id+'/files')}catch(e){this.financeFiles=[]}},
+async loadFinanceLibraryFiles(){try{const q=this.financeFileSearch?'?search='+encodeURIComponent(this.financeFileSearch):'';this.financeLibFiles=await this.api('/api/files'+q)}catch(e){this.financeLibFiles=[]}},
+async attachFinanceFile(fileId){if(!this.financeFileModal)return;try{await this.api('/api/finance/'+this.financeFileModal.type+'s/'+this.financeFileModal.id+'/attach-file',{method:'POST',body:JSON.stringify({file_id:fileId})});await this.loadFinanceAttachedFiles();if(this.financeFileModal.type==='invoice'){this.invoices=await this.api('/api/finance/invoices')}else{this.expenses=await this.api('/api/finance/expenses')}}catch(e){alert(e.message)}},
+async detachFinanceFile(fileId){if(!this.financeFileModal)return;try{await this.api('/api/finance/'+this.financeFileModal.type+'s/'+this.financeFileModal.id+'/attach-file/'+fileId,{method:'DELETE'});await this.loadFinanceAttachedFiles();if(this.financeFileModal.type==='invoice'){this.invoices=await this.api('/api/finance/invoices')}else{this.expenses=await this.api('/api/finance/expenses')}}catch(e){alert(e.message)}},
+// Save dashboard AI item to briefings
+async saveDashItem(source,item){try{await this.api('/api/ai/dashboard-save',{method:'POST',body:JSON.stringify({source,title:item.title,body:item.body,action:item.action||''})});alert('Saved to briefings ✓')}catch(e){alert(e.message)}},
+
+// SOP to task/ticket
+async assignSop(sopId,taskId){try{await this.api('/api/sops/'+sopId+'/assign',{method:'POST',body:JSON.stringify({task_id:taskId})});alert('SOP assigned');this.modal=null;this.load()}catch(e){alert(e.message)}},
+async assignSopTicket(sopId,ticketId){try{await this.api('/api/tickets/'+ticketId+'/assign-sop',{method:'POST',body:JSON.stringify({sop_id:sopId})});alert('SOP attached');this.modal=null;this.load()}catch(e){alert(e.message)}},
+async attachFileToTask(fileId,taskId){if(!fileId||!taskId)return;try{await this.api('/api/tasks/'+taskId+'/attach-file',{method:'POST',body:JSON.stringify({file_id:parseInt(fileId)})});alert('File attached');this.modal=null;this.load()}catch(e){alert(e.message)}},
+async attachFileToTicket(fileId,ticketId){if(!fileId||!ticketId)return;try{await this.api('/api/tickets/'+ticketId+'/attach-file',{method:'POST',body:JSON.stringify({file_id:parseInt(fileId)})});alert('File attached');this.modal=null;this.load()}catch(e){alert(e.message)}},
+// Teams — full expanded suite
+async loadTeams(){try{const q=this.teamStatusFilter&&this.teamStatusFilter!=='all'?'?status='+this.teamStatusFilter:'';this.teamsList=await this.api('/api/teams'+q)}catch(e){this.teamsList=[]}},
+filteredTeams(){let arr=[...(this.teamsList||[])];const s=(this.teamSearch||'').toLowerCase().trim();if(s)arr=arr.filter(t=>(t.name||'').toLowerCase().includes(s)||(t.description||'').toLowerCase().includes(s));const tf=(this.teamTagFilter||'').toLowerCase().trim();if(tf)arr=arr.filter(t=>(t.tags||[]).some(tag=>tag.toLowerCase().includes(tf)));if(this.teamSort==='name')arr.sort((a,b)=>(a.name||'').localeCompare(b.name||''));else if(this.teamSort==='members')arr.sort((a,b)=>(b.member_count||0)-(a.member_count||0));else if(this.teamSort==='capacity')arr.sort((a,b)=>(b.capacity_hours||0)-(a.capacity_hours||0));return arr},
+openCreateTeam(){this.form={_memberIds:[],icon:'👥',color:'#3b9eff',status:'active',meeting_cadence:'none',tags:[],kpis:[]};this.modal='team'},
+openEditTeam(t){this.form={id:t.id,name:t.name,description:t.description||'',client_id:t.client_id||null,icon:t.icon||'👥',color:t.color||'#3b9eff',status:t.status||'active',tags:[...(t.tags||[])],slack_channel:t.slack_channel||'',meeting_cadence:t.meeting_cadence||'none',meeting_day:t.meeting_day||'',meeting_time:t.meeting_time||'',goals:t.goals||'',kpis:[...(t.kpis||[])],capacity_hours:t.capacity_hours||0,hourly_rate:t.hourly_rate||0,notes:t.notes||''};this.modal='team'},
+ensureKpi(i){if(!this.form.kpis)this.form.kpis=[];while(this.form.kpis.length<=i)this.form.kpis.push({name:'',target:'',current:''})},
+async createTeamFull(){try{const b={name:this.form.name,client_id:this.form.client_id||null,description:this.form.description||'',icon:this.form.icon||'👥',color:this.form.color||'#3b9eff',status:this.form.status||'active',tags:this.form.tags||[],slack_channel:this.form.slack_channel||'',meeting_cadence:this.form.meeting_cadence||'none',meeting_day:this.form.meeting_day||'',meeting_time:this.form.meeting_time||'',goals:this.form.goals||'',kpis:(this.form.kpis||[]).filter(k=>k.name),capacity_hours:this.form.capacity_hours||0,hourly_rate:this.form.hourly_rate||0,notes:this.form.notes||''};const r=await this.api('/api/teams',{method:'POST',body:JSON.stringify({name:b.name,client_id:b.client_id,description:b.description})});await this.api('/api/teams/'+r.id,{method:'PUT',body:JSON.stringify(b)});if(this.form._memberIds){for(const mid of this.form._memberIds){await this.api('/api/teams/'+r.id+'/members',{method:'POST',body:JSON.stringify({talent_id:parseInt(mid)})})}}this.modal=null;await this.loadTeams()}catch(e){alert(e.message)}},
+async saveTeamEdit(){try{const id=this.form.id;const b={name:this.form.name,description:this.form.description||'',client_id:this.form.client_id||null,icon:this.form.icon,color:this.form.color,status:this.form.status,tags:this.form.tags||[],slack_channel:this.form.slack_channel||'',meeting_cadence:this.form.meeting_cadence,meeting_day:this.form.meeting_day||'',meeting_time:this.form.meeting_time||'',goals:this.form.goals||'',kpis:(this.form.kpis||[]).filter(k=>k.name),capacity_hours:this.form.capacity_hours||0,hourly_rate:this.form.hourly_rate||0,notes:this.form.notes||''};await this.api('/api/teams/'+id,{method:'PUT',body:JSON.stringify(b)});this.modal=null;await this.loadTeams()}catch(e){alert(e.message)}},
+async archiveTeam(tid){if(!confirm('Archive this team? It can be unarchived later.'))return;try{await this.api('/api/teams/'+tid+'/archive',{method:'POST'});await this.loadTeams()}catch(e){alert(e.message)}},
+async unarchiveTeam(tid){try{await this.api('/api/teams/'+tid+'/unarchive',{method:'POST'});await this.loadTeams()}catch(e){alert(e.message)}},
+async toggleTeamStats(tid){if(this.teamStatsOpen[tid]){this.teamStatsOpen[tid]=false;return}try{const s=await this.api('/api/teams/'+tid+'/stats');this.teamStatsData[tid]=s;this.teamStatsOpen[tid]=true}catch(e){alert(e.message)}},
+async toggleTeamLead(tid,mid){try{await this.api('/api/teams/'+tid+'/members/'+mid+'/lead',{method:'POST'});await this.loadTeams()}catch(e){alert(e.message)}},
+// Message management
+async pinMsg(id){try{await this.api('/api/messages/'+id+'/pin',{method:'POST'});if(this.activeThread)await this.openMsgThread(this.activeThread.id)}catch(e){alert(e.message)}},
+async delMsg(id){if(!confirm('Delete this message?'))return;try{await this.api('/api/messages/'+id,{method:'DELETE'});if(this.activeThread)await this.openMsgThread(this.activeThread.id)}catch(e){alert(e.message)}},
+async deleteThread(id){if(!confirm('Delete entire thread?'))return;try{await this.api('/api/messages/threads/'+id,{method:'DELETE'});this.activeThread=null;this.activeMessages=[];this.msgThreads=await this.api('/api/messages/threads')}catch(e){alert(e.message)}},
+// Staff/Talent conversion
+async promoteTalent(id){if(!confirm('Promote to staff?'))return;try{const r=await this.api('/api/talent/'+id+'/promote',{method:'POST'});alert(r.message);this.load()}catch(e){alert(e.message)}},
+async staffToTalent(id){if(!confirm('Convert to talent?'))return;try{const r=await this.api('/api/staff/'+id+'/to-talent',{method:'POST'});alert(r.message);this.load()}catch(e){alert(e.message)}},
+// Group chats
+async delGroup(id){if(!confirm('Delete group?'))return;try{await this.api('/api/group-chats/'+id,{method:'DELETE'});this.activeGroup=null;this.groupMsgs=[];await this.loadGroupChats()}catch(e){alert(e.message)}},
+
+}}
+</script></body></html>
+

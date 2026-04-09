@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>OSV CMD — Sign in</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#000;--s1:rgba(255,255,255,.04);--s2:rgba(255,255,255,.06);--b:rgba(255,255,255,.08);--t:#f5f5f7;--t2:#a1a1a6;--t3:#6e6e73;--ac:#0a84ff;--ac2:#409cff;--gn:#30d158;--rd:#ff453a;--rad:14px}
+body{font-family:'DM Sans',-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased;padding:20px}
+.wrap{width:380px;max-width:100%}
+
+.card{background:var(--s1);border:1px solid var(--b);border-radius:20px;padding:32px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.card h1{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
+.card p{font-size:13px;color:var(--t3);margin-bottom:28px;line-height:1.5}
+.fg{margin-bottom:16px}
+.fl{display:block;font-size:11px;font-weight:500;color:var(--t3);margin-bottom:6px;letter-spacing:.3px}
+.fi{width:100%;padding:14px 16px;background:rgba(255,255,255,.06);border:1px solid var(--b);border-radius:12px;color:var(--t);outline:none;font-size:15px;font-family:inherit;transition:border-color .2s}
+.fi:focus{border-color:var(--ac);background:rgba(10,132,255,.04)}
+.fi::placeholder{color:var(--t3)}
+.bt{width:100%;padding:14px;border-radius:12px;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:inherit;transition:all .2s;letter-spacing:.2px}
+.bt-p{background:var(--ac);color:#fff}.bt-p:hover{background:var(--ac2)}.bt-p:active{transform:scale(.98)}
+.bt-p:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.err{background:rgba(255,69,58,.08);border:1px solid rgba(255,69,58,.15);color:var(--rd);padding:12px 16px;border-radius:10px;font-size:12px;margin-bottom:16px}
+.qr-wrap{text-align:center;margin-bottom:20px}
+.qr-wrap img{border-radius:14px;background:#fff;padding:14px}
+.qr-wrap p{font-size:11px;color:var(--t3);margin-top:10px}
+.secret{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3);background:var(--s2);padding:10px 14px;border-radius:8px;text-align:center;letter-spacing:2px;margin-bottom:16px;word-break:break-all}
+.foot{text-align:center;margin-top:28px;font-size:11px;color:var(--t3)}
+.foot a{color:var(--t2);text-decoration:none}
+
+@keyframes glow{0%,100%{text-shadow:0 0 20px rgba(10,132,255,.4),0 0 40px rgba(199,125,255,.2)}50%{text-shadow:0 0 30px rgba(10,132,255,.6),0 0 60px rgba(199,125,255,.4),0 0 80px rgba(10,132,255,.15)}}
+.glow-text{animation:glow 3s ease-in-out infinite;background:linear-gradient(135deg,#3b9eff,#c77dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;font-size:28px;font-weight:600;letter-spacing:-1.5px;text-align:center;margin-bottom:4px}
+.glow-sub{text-align:center;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;font-size:9px;font-weight:400;letter-spacing:5px;color:#6e6e73;text-transform:uppercase;margin-bottom:24px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card{animation:fadeUp .5s ease}
+</style></head>
+<body>
+<div class="wrap" x-data="login()" x-init="init()">
+
+  <div class="card">
+    <div x-show="step==='login'">
+      <div class="glow-text">OSV CMD</div><div class="glow-sub">Command Center</div><h1>Sign in</h1><p>Enter your login ID to continue</p>
+      <div class="err" x-show="err" x-text="err" x-cloak></div>
+      <div class="fg"><label class="fl">Login ID</label><input class="fi" x-model="lid" autocomplete="off" @keydown.enter="doLogin()" autocomplete="off" autocapitalize="off"></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" type="password" x-model="pw" autocomplete="off" @keydown.enter="doLogin()"></div>
+      <button class="bt bt-p" @click="doLogin()" :disabled="loading" x-text="loading?'Signing in…':'Continue'"></button>
+      <div style="text-align:center;margin-top:16px"><a href="#" style="color:var(--t3);font-size:12px;text-decoration:none" @click.prevent="step='recover'">Lost password AND 2FA? Recover with seedphrase</a></div>
+    </div>
+    <div x-show="step==='recover'" x-cloak>
+      <h1>Account Recovery</h1><p>Enter your login ID and recovery phrase to regain access</p>
+      <div class="err" x-show="err" x-text="err" x-cloak></div>
+      <div class="fg"><label class="fl">Login ID</label><input class="fi" x-model="lid" autocomplete="off"></div>
+      <div class="fg"><label class="fl">Recovery Phrase</label><input class="fi" x-model="recoveryPhrase" placeholder="four words" @keydown.enter="fullRecover()"></div>
+      <button class="bt bt-p" @click="fullRecover()" :disabled="loading" x-text="loading?'Recovering…':'Recover Account'"></button>
+      <div style="text-align:center;margin-top:16px"><a href="#" style="color:var(--t3);font-size:12px;text-decoration:none" @click.prevent="step='login';err=''">← Back to sign in</a></div>
+    </div>
+    <div x-show="step==='setup'" x-cloak>
+      <h1>Set up 2FA</h1><p>Scan this code with your authenticator app</p>
+      <div class="qr-wrap"><img :src="'data:image/png;base64,'+qr" width="180" height="180" x-show="qr"><p>Google Authenticator · Authy · 1Password</p></div>
+      <div class="secret" x-show="secret" x-text="secret"></div>
+      <div class="fg"><label class="fl">Verification code</label><input class="fi" x-model="code" maxlength="6" inputmode="numeric" @keydown.enter="verify()"></div>
+      <div class="err" x-show="err" x-text="err" x-cloak></div>
+      <button class="bt bt-p" @click="verify()" :disabled="loading" x-text="loading?'Verifying…':'Activate 2FA'"></button>
+    </div>
+    <div x-show="step==='verify'" x-cloak>
+      <h1>Two-factor</h1><p>Enter the 6-digit code from your authenticator</p>
+      <div class="err" x-show="err" x-text="err" x-cloak></div>
+      <div x-show="!useRecovery">
+        <div class="fg"><label class="fl">Code</label><input class="fi" x-model="code" maxlength="6" inputmode="numeric" autofocus @keydown.enter="verify()"></div>
+        <button class="bt bt-p" @click="verify()" :disabled="loading" x-text="loading?'Verifying…':'Sign in'"></button>
+        <div style="text-align:center;margin-top:16px"><a href="#" style="color:var(--t3);font-size:12px;text-decoration:none" @click.prevent="useRecovery=true">Lost access? Use recovery phrase</a></div>
+      </div>
+      <div x-show="useRecovery">
+        <div class="fg"><label class="fl">Recovery Phrase</label><input class="fi" x-model="recoveryPhrase" placeholder="Enter your seed phrase" @keydown.enter="verifyRecovery()"></div>
+        <button class="bt bt-p" @click="verifyRecovery()" :disabled="loading" x-text="loading?'Verifying…':'Sign in with phrase'"></button>
+        <div style="text-align:center;margin-top:16px"><a href="#" style="color:var(--t3);font-size:12px;text-decoration:none" @click.prevent="useRecovery=false">← Back to 2FA code</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;font-weight:600;letter-spacing:-0.5px">OSV CMD</span> · <a href="#" @click.prevent="resetFlow=true">Reset 2FA</a></div>
+  <template x-if="resetFlow"><div style="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px" @click.self="resetFlow=false"><div class="card" style="width:380px;max-width:100%"><h1>Reset 2FA</h1><p>Enter credentials to reset</p><div class="fg"><label class="fl">Login ID</label><input class="fi" x-model="lid"></div><div class="fg"><label class="fl">Password</label><input class="fi" type="password" x-model="pw" autocomplete="off"></div><div class="err" x-show="resetErr" x-text="resetErr" x-cloak></div><button class="bt bt-p" @click="reset2FA()" :disabled="loading">Reset</button></div></div></template>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<script>
+function login(){return{
+step:'login',lid:'',pw:'',code:'',err:'',loading:false,qr:'',secret:'',tempToken:'',resetFlow:false,resetErr:'',useRecovery:false,recoveryPhrase:'',
+init(){if(document.cookie.includes('access_token'))location.href='/cmd/dashboard'},
+async doLogin(){this.err='';this.loading=true;try{const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({login_id:this.lid,password:this.pw})});const d=await r.json();if(!r.ok){this.err=d.detail||'Invalid credentials';this.loading=false;return}this.tempToken=d.temp_token;if(d.user)localStorage.setItem('osv_user',JSON.stringify(d.user));if(d.requires_2fa_setup){this.qr=d.qr_code;this.secret=d.secret;this.step='setup'}else if(d.requires_2fa){this.step='verify'}}catch(e){this.err='Network error'}this.loading=false},
+async verify(){this.err='';this.loading=true;try{const r=await fetch('/api/auth/verify-2fa?temp_token='+encodeURIComponent(this.tempToken),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:this.code}),credentials:'same-origin'});const d=await r.json();if(!r.ok){this.err=d.detail||'Invalid code';this.loading=false;return}if(d.access_token)localStorage.setItem('osv_token',d.access_token);if(d.user)localStorage.setItem('osv_user',JSON.stringify(d.user));location.href='/cmd/dashboard'}catch(e){this.err='Network error'}this.loading=false},
+async reset2FA(){this.resetErr='';this.loading=true;try{const r=await fetch('/api/auth/2fa/reset-from-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({login_id:this.lid,password:this.pw})});const d=await r.json();if(!r.ok){this.resetErr=d.detail||'Error';this.loading=false;return}this.resetFlow=false;alert('2FA reset. Log in again.')}catch(e){this.resetErr='Network error'}this.loading=false},
+async verifyRecovery(){this.err='';if(!this.recoveryPhrase.trim()){this.err='Enter your recovery phrase';return}this.loading=true;try{const r=await fetch('/api/auth/verify-recovery?temp_token='+encodeURIComponent(this.tempToken),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phrase:this.recoveryPhrase}),credentials:'same-origin'});const d=await r.json();if(!r.ok){this.err=d.detail||'Invalid phrase';this.loading=false;return}if(d.access_token)localStorage.setItem('osv_token',d.access_token);if(d.user)localStorage.setItem('osv_user',JSON.stringify(d.user));location.href='/cmd/dashboard'}catch(e){this.err='Network error'}this.loading=false},
+async fullRecover(){this.err='';if(!this.lid||!this.recoveryPhrase.trim()){this.err='Enter login ID and recovery phrase';return}this.loading=true;try{const r=await fetch('/api/auth/recover',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({login_id:this.lid,phrase:this.recoveryPhrase}),credentials:'same-origin'});const d=await r.json();if(!r.ok){this.err=d.detail||'Recovery failed';this.loading=false;return}if(d.access_token)localStorage.setItem('osv_token',d.access_token);if(d.user)localStorage.setItem('osv_user',JSON.stringify(d.user));alert(d.message||'Recovered. Please set a new password and re-enable 2FA.');location.href='/cmd/dashboard'}catch(e){this.err='Network error'}this.loading=false}
+}}
+</script></body></html>
